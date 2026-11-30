@@ -551,6 +551,10 @@ body.is-gated { overflow: hidden; }
           <button class="mini" type="button" id="copy">Copier</button>
         </div>
         <div class="contact__item">
+          <div><span class="label">Téléphone</span><a class="contact__val" id="tel" href="tel:+33768442630">07 68 44 26 30</a></div>
+          <button class="mini" type="button" id="copy-tel">Copier</button>
+        </div>
+        <div class="contact__item">
           <div><span class="label">LinkedIn</span><span class="contact__val">Baptiste Laloy-Berne</span></div>
           <a class="mini" href="https://www.linkedin.com/in/baptiste-laloy-berne-12998b312/" target="_blank" rel="noopener">Voir le profil ↗</a>
         </div>
@@ -669,6 +673,14 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
     b.addEventListener("mouseleave", () => { b.style.setProperty("--bx", "0px"); b.style.setProperty("--by", "0px"); });
   });
 
+})();
+(function () {
+  const btn = document.getElementById("copy-tel");
+  btn.addEventListener("click", function () {
+    const done = () => { btn.textContent = "Copié"; setTimeout(() => (btn.textContent = "Copier"), 1800); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("tel")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Sélectionné"; };
+    try { navigator.clipboard.writeText("07 68 44 26 30").then(done, fallback); } catch (e) { fallback(); }
+  });
 })();
 </script>
 </body>
