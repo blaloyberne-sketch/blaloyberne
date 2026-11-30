@@ -467,6 +467,23 @@ body.is-gated { overflow: hidden; }
   .gx__field input { padding: 15px 16px; }
 }
 .pipe__tag { font-family: var(--serif); font-style: italic; font-size: 1.15rem; line-height: 1.25; color: var(--graphite); }
+.creds { grid-template-columns: 1fr 1fr; }
+.creds div:nth-child(3) { padding-left: 0; border-left: 0; }
+.creds div:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 20px; }
+.creds div:nth-child(4) .label::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; background: var(--sage); transition: transform .35s; }
+.creds div:nth-child(4):hover .label::before { transform: scale(1.8); }
+@media (max-width: 1000px) { .creds { grid-template-columns: 1fr 1fr; } .creds div:nth-child(3) { padding-left: 0; border-left: 0; } .creds div:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 20px; } }
+@media (max-width: 680px) { .creds { grid-template-columns: 1fr; } .creds div:nth-child(n+2) { margin-top: 0; } }
+.gx__more { color: var(--graphite); text-decoration: underline; text-underline-offset: 3px; }
+.privacy { padding-block: 18px; border-top: 1px solid var(--rule-inv); font-size: .82rem; color: var(--mist); }
+.privacy summary { cursor: pointer; list-style: none; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--mist); }
+.privacy summary::-webkit-details-marker { display: none; }
+.privacy summary::after { content: " +"; }
+.privacy details[open] summary::after { content: " −"; }
+.privacy summary:hover { color: var(--stone); }
+.privacy__body { display: grid; gap: 10px; max-width: 760px; padding-top: 16px; line-height: 1.6; }
+.privacy__body b { color: var(--stone); font-weight: 500; }
+.privacy__body a { color: var(--sun); text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -499,7 +516,7 @@ body.is-gated { overflow: hidden; }
         <button class="btn btn--solid gx__go" type="submit" id="gate-send">Entrer sur le site <span class="arrow"></span></button>
         <p class="gate__err" id="gate-err" role="alert"></p>
       </div>
-      <p class="gx__note gate__in" style="--d:.6s">Ces informations servent uniquement à me prévenir de votre visite et ne sont jamais partagées.</p>
+      <p class="gx__note gate__in" style="--d:.6s">Ces informations servent uniquement à me prévenir de votre visite et à vous recontacter. Elles ne sont jamais partagées ni revendues, sont conservées 12&nbsp;mois au maximum, et vous pouvez demander leur suppression à tout moment. <a href="#confidentialite" class="gx__more" id="gate-privacy">En savoir plus</a></p>
     </form>
   </div>
   <button class="gate__pass" type="button" id="gate-skip">Entrer sur le site sans renseigner ces informations →</button>
@@ -554,6 +571,7 @@ body.is-gated { overflow: hidden; }
         <div><span class="label">Ce que j'apprends</span><b>Prospection · Négociation · Closing</b></div>
         <div><span class="label">Mes expériences</span><b>Bien-être · Construction · Bijouterie</b></div>
         <div><span class="label">Aujourd'hui</span><b>Alternant commercial chez Storvatt</b></div>
+        <div><span class="label">Mes outils</span><b>Zoho CRM · Pack Office · LinkedIn Sales Navigator · Google Workspace</b></div>
       </div>
     </div>
   </section>
@@ -736,6 +754,20 @@ body.is-gated { overflow: hidden; }
 
 </main>
 
+<section class="privacy dark gut" id="confidentialite" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <details>
+      <summary id="privacy-title">Confidentialité &amp; données personnelles</summary>
+      <div class="privacy__body">
+        <p><b>Données collectées.</b> Lorsque vous les renseignez sur la page d'accueil&nbsp;: nom, e-mail, téléphone et entreprise. Tous ces champs sont facultatifs&nbsp;; vous pouvez visiter le site sans rien remplir.</p>
+        <p><b>Utilisation.</b> Ces informations servent uniquement à me prévenir de votre visite et, le cas échéant, à vous recontacter. Elles ne sont jamais partagées, vendues ni utilisées à des fins publicitaires.</p>
+        <p><b>Transmission et conservation.</b> Elles me sont transmises par e-mail via le service de formulaire Formspree, et sont conservées 12&nbsp;mois au maximum avant d'être supprimées.</p>
+        <p><b>Vos droits.</b> Conformément au RGPD, vous pouvez demander l'accès, la rectification ou la suppression de vos données à tout moment, en me contactant par e-mail ou par téléphone (voir la partie <a href="#contact">Contact</a>).</p>
+        <p><b>Responsable.</b> Baptiste Laloy-Berne. Ce site n'utilise aucun cookie publicitaire ni outil de suivi.</p>
+      </div>
+    </details>
+  </div>
+</section>
 <footer class="footer dark gut">
   <div class="wrap">
     <span>© <span id="year">2026</span> Baptiste Laloy-Berne</span>
@@ -850,6 +882,12 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
     try { navigator.clipboard.writeText("07 68 44 26 30").then(done, fallback); } catch (e) { fallback(); }
   });
 })();
+document.getElementById("gate-privacy").addEventListener("click", function (e) {
+  e.preventDefault();
+  const g = document.getElementById("gate"); g.classList.add("is-out"); document.body.classList.remove("is-gated"); setTimeout(() => { g.hidden = true; }, 750);
+  const d = document.querySelector("#confidentialite details"); d.open = true;
+  document.getElementById("confidentialite").scrollIntoView({ behavior: "smooth" });
+});
 </script>
 </body>
 </html>
