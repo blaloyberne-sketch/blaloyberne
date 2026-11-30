@@ -748,16 +748,11 @@ document.getElementById("year").textContent = new Date().getFullYear();
 // Remplacer VOTRE_ID par l'identifiant du formulaire créé sur formspree.io
 const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
 (function () {
-  const KEY = "portfolio-gate-done";
   const gate = document.getElementById("gate");
-  let done = false;
-  try { done = localStorage.getItem(KEY) === "1"; } catch (e) {}
-  if (done) return;
   gate.hidden = false; document.body.classList.add("is-gated");
   setTimeout(() => { try { document.getElementById("gate-last").focus({ preventScroll: true }); } catch (e) {} }, 400);
 
   function enter() {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
     gate.classList.add("is-out"); document.body.classList.remove("is-gated");
     setTimeout(() => { gate.hidden = true; }, 750);
   }
