@@ -437,49 +437,71 @@ body.is-gated { overflow: hidden; }
   .gate__art .core, .gate__art .gate__waves { display: none; }
   .gate__pass { position: static; justify-self: end; margin: -40px 0 24px; }
 }
+/* Page d'accueil, version 3 : verre dépoli sur le site flouté */
+.gate--glass { background: rgba(246,245,242,.55); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .gate--glass { background: rgba(246,245,242,.96); } }
+.gx { position: relative; width: min(1120px, 100%); display: grid; grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: center; padding-block: 40px 70px; }
+.gx__intro { min-width: 0; }
+.gx__intro h2 { margin-top: 18px; font-family: var(--sans); font-weight: 300; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -.035em; text-align: left; }
+.gx__intro h2 em { color: var(--coral); letter-spacing: -.01em; }
+.gx__lead { margin-top: 20px; max-width: 440px; color: var(--slate); font-size: 1.08rem; }
+.gx__form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; min-width: 0; }
+.gx__field { display: grid; gap: 8px; min-width: 0; }
+.gx__field--full { grid-column: 1 / -1; }
+.gx__field label { font-size: .78rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); }
+.gx__field label span { font-weight: 400; letter-spacing: .04em; text-transform: none; color: var(--slate); }
+.gx__field input { width: 100%; min-width: 0; padding: 17px 18px; font: inherit; font-size: 1rem; font-weight: 400; color: var(--graphite); background: rgba(255,255,255,.85); border: 1px solid rgba(22,24,26,.1); border-radius: 12px; outline: none; box-shadow: 0 10px 30px -22px rgba(22,24,26,.45); transition: border-color .3s, box-shadow .3s, background .3s, transform .3s; }
+.gx__field input::placeholder { color: #a3a8ab; }
+.gx__field input:hover { background: #fff; }
+.gx__field input:focus { background: #fff; border-color: var(--coral); box-shadow: 0 0 0 4px rgba(232,120,90,.16), 0 14px 30px -20px rgba(232,120,90,.6); transform: translateY(-1px); }
+.gx__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 6px; }
+.gx__go { cursor: pointer; font-family: var(--sans); border-radius: 12px; }
+.gx__actions .gate__err { margin: 0; min-height: 0; text-align: left; flex: 1 1 220px; }
+.gx__note { grid-column: 1 / -1; font-size: .76rem; color: var(--slate); }
+.gate--glass .gate__pass { font-size: .72rem; }
+@media (max-width: 860px) {
+  .gx { grid-template-columns: 1fr; gap: 30px; padding-block: 24px 20px; }
+}
+@media (max-width: 520px) {
+  .gx__form { grid-template-columns: 1fr; }
+  .gx__field input { padding: 15px 16px; }
+}
 </style>
 </head>
 <body>
 
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
-  <div class="gate__blob gate__blob--1" aria-hidden="true"></div>
-  <div class="gate__blob gate__blob--2" aria-hidden="true"></div>
-  <div class="gate__blob gate__blob--3" aria-hidden="true"></div>
-  <div class="gate__panel">
-    <div class="hero__art gate__art" aria-hidden="true">
-      <div class="mist"></div>
-      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
-        <g class="ripple">
-          <circle cx="200" cy="250" r="40"/>
-          <circle cx="200" cy="250" r="85"/>
-          <circle cx="200" cy="250" r="135"/>
-          <circle cx="200" cy="250" r="190"/>
-          <circle cx="200" cy="250" r="250"/>
-        </g>
-        <g class="waves gate__waves"><circle cx="200" cy="250" r="100"/><circle cx="200" cy="250" r="100"/><circle cx="200" cy="250" r="100"/></g>
-        <circle class="core" cx="200" cy="250" r="14" fill="rgba(255,255,255,.9)"/>
-      </svg>
-      <div class="gate__sign"><span>Baptiste</span><em>Laloy-Berne</em></div>
-    </div>
-
-    <div class="gate__body">
+<div class="gate gate--glass" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+  <div class="gx">
+    <div class="gx__intro">
       <p class="label gate__in" style="--d:.05s">Portfolio · Baptiste Laloy-Berne</p>
-      <h2 id="gate-title" class="gate__in" style="--d:.15s">Bienvenue <em>sur mon portfolio.</em></h2>
-      <p class="gate__lead gate__in" style="--d:.25s">Si vous le souhaitez, présentez-vous en quelques mots&nbsp;: cela me permet de savoir qui découvre mon parcours, et de vous recontacter.</p>
-      <form class="gate__fields" id="gate-form" novalidate>
-        <div class="field gate__in" style="--d:.35s"><input id="gate-first" name="prenom" type="text" autocomplete="given-name" placeholder=" "><label for="gate-first">Prénom <span>(facultatif)</span></label><i></i></div>
-        <div class="field gate__in" style="--d:.42s"><input id="gate-last" name="nom" type="text" autocomplete="family-name" placeholder=" "><label for="gate-last">Nom <span>(facultatif)</span></label><i></i></div>
-        <div class="field gate__in" style="--d:.49s"><input id="gate-company" name="entreprise" type="text" autocomplete="organization" placeholder=" "><label for="gate-company">Entreprise <span>(facultatif)</span></label><i></i></div>
-        <div class="field gate__in" style="--d:.56s"><input id="gate-email" name="email" type="email" autocomplete="email" placeholder=" "><label for="gate-email">E-mail <span>(facultatif)</span></label><i></i></div>
-        <div class="gate__actions gate__in" style="--d:.66s">
-          <button class="btn btn--solid gate__go" type="submit" id="gate-send">Entrer sur le site <span class="arrow"></span></button>
-        </div>
-      </form>
-      <p class="gate__err" id="gate-err" role="alert"></p>
-      <p class="gate__note gate__in" style="--d:.75s">Ces informations servent uniquement à me prévenir de votre visite et ne sont jamais partagées.</p>
+      <h2 id="gate-title" class="gate__in" style="--d:.12s">Bienvenue <em>sur mon portfolio.</em></h2>
+      <p class="gx__lead gate__in" style="--d:.2s">Présentez-vous en quelques mots&nbsp;: cela me permet de savoir qui découvre mon parcours, et de vous recontacter.</p>
     </div>
+    <form class="gx__form" id="gate-form" novalidate>
+      <div class="gx__field gx__field--full gate__in" style="--d:.28s">
+        <label for="gate-last">Nom</label>
+        <input id="gate-last" name="nom" type="text" autocomplete="name" placeholder="Dupont">
+      </div>
+      <div class="gx__field gate__in" style="--d:.34s">
+        <label for="gate-email">E-mail</label>
+        <input id="gate-email" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.fr">
+      </div>
+      <div class="gx__field gate__in" style="--d:.40s">
+        <label for="gate-tel">Téléphone</label>
+        <input id="gate-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+      </div>
+      <div class="gx__field gx__field--full gate__in" style="--d:.46s">
+        <label for="gate-company">Entreprise <span>(facultatif)</span></label>
+        <input id="gate-company" name="entreprise" type="text" autocomplete="organization" placeholder="Nom de votre entreprise">
+      </div>
+      <div class="gx__actions gate__in" style="--d:.54s">
+        <button class="btn btn--solid gx__go" type="submit" id="gate-send">Entrer sur le site <span class="arrow"></span></button>
+        <p class="gate__err" id="gate-err" role="alert"></p>
+      </div>
+      <p class="gx__note gate__in" style="--d:.6s">Ces informations servent uniquement à me prévenir de votre visite et ne sont jamais partagées.</p>
+    </form>
   </div>
-  <button class="gate__pass" type="button" id="gate-skip">Accéder au site sans remplir →</button>
+  <button class="gate__pass" type="button" id="gate-skip">Entrer sur le site sans renseigner ces informations →</button>
 </div>
 
 <header class="nav gut">
@@ -732,7 +754,7 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
   try { done = localStorage.getItem(KEY) === "1"; } catch (e) {}
   if (done) return;
   gate.hidden = false; document.body.classList.add("is-gated");
-  setTimeout(() => { try { document.getElementById("gate-email").focus({ preventScroll: true }); } catch (e) {} }, 400);
+  setTimeout(() => { try { document.getElementById("gate-last").focus({ preventScroll: true }); } catch (e) {} }, 400);
 
   function enter() {
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
@@ -745,12 +767,13 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
   document.getElementById("gate-form").addEventListener("submit", function (e) {
     e.preventDefault();
     const val = (id) => document.getElementById(id).value.trim();
-    const prenom = val("gate-first"), nom = val("gate-last"), entreprise = val("gate-company"), email = val("gate-email");
+    const nom = val("gate-last"), email = val("gate-email"), tel = val("gate-tel"), entreprise = val("gate-company");
     const err = document.getElementById("gate-err");
-    if (!prenom && !nom && !entreprise && !email) { enter(); return; }
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Cette adresse e-mail ne semble pas valide. Vérifiez-la, laissez-la vide, ou visitez sans remplir."; document.getElementById("gate-email").focus(); return; }
+    if (!nom && !email && !tel && !entreprise) { enter(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Cette adresse e-mail ne semble pas valide."; document.getElementById("gate-email").focus(); return; }
+    if (tel && tel.replace(/[^\d]/g, "").length < 9) { err.textContent = "Ce numéro de téléphone ne semble pas complet."; document.getElementById("gate-tel").focus(); return; }
     err.textContent = "";
-    const qui = [prenom, nom].filter(Boolean).join(" ") || email || "Un visiteur";
+    const qui = nom || email || tel || "Un visiteur";
     if (!NOTIFY_URL.includes("VOTRE_ID")) {
       try {
         fetch(NOTIFY_URL, {
@@ -758,10 +781,10 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             _subject: "Nouvelle visite sur ton portfolio : " + qui + (entreprise ? " (" + entreprise + ")" : ""),
-            prenom: prenom || "—",
             nom: nom || "—",
-            entreprise: entreprise || "—",
             email: email || "—",
+            telephone: tel || "—",
+            entreprise: entreprise || "—",
             date: new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "short" }),
             provenance: document.referrer || "lien direct (LinkedIn, message…)",
             appareil: navigator.userAgent
