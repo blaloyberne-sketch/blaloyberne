@@ -394,6 +394,49 @@ body.is-gated { overflow: hidden; }
   .vp__gain { border-top: 1px solid var(--rule); }
 }
 @media (prefers-reduced-motion: reduce) { .vp__row:hover { transform: none; } }
+/* Page d'accueil, version 2 */
+.gate { place-items: center; }
+.gate__panel { position: relative; width: min(1120px, 100%); display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: center; padding-block: 40px 70px; }
+.gate__art { aspect-ratio: 4 / 5; max-height: 78vh; width: 100%; animation: gateArt 1.1s cubic-bezier(.2,.7,.2,1) both; }
+.gate__sign { position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; color: var(--graphite); display: grid; gap: 2px; }
+.gate__sign span { font-size: .7rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; }
+.gate__sign em { font-size: 1.8rem; line-height: 1; }
+.gate__body { min-width: 0; }
+.gate__body h2 { margin-top: 18px; text-align: left; }
+.gate__body .gate__lead { margin: 18px 0 30px; text-align: left; max-width: 480px; }
+.gate__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+.field { position: relative; }
+.field input { width: 100%; padding: 26px 0 10px; font: inherit; font-size: 1.05rem; font-weight: 400; color: var(--graphite); background: transparent; border: 0; border-bottom: 1px solid rgba(22,24,26,.22); border-radius: 0; outline: none; }
+.field label { position: absolute; left: 0; top: 26px; color: var(--slate); pointer-events: none; transition: top .3s, font-size .3s, letter-spacing .3s, color .3s; }
+.field label span { font-size: .82em; opacity: .65; }
+.field input:focus + label, .field input:not(:placeholder-shown) + label { top: 4px; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--coral); }
+.field i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--sun), var(--coral), var(--sky)); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.field input:focus ~ i { transform: scaleX(1); }
+.field:hover input { border-bottom-color: var(--graphite); }
+.gate__actions { grid-column: 1 / -1; margin-top: 26px; }
+.gate__go { cursor: pointer; font-family: var(--sans); }
+.gate__body .gate__err { text-align: left; }
+.gate__body .gate__note { margin: 10px 0 0; text-align: left; font-size: .76rem; }
+.gate__pass { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); z-index: 2; padding: 6px 2px; font: inherit; font-size: .72rem; letter-spacing: .06em; color: var(--slate); background: none; border: 0; border-bottom: 1px solid transparent; cursor: pointer; opacity: .75; transition: opacity .3s, color .3s, border-color .3s; }
+.gate__pass:hover, .gate__pass:focus-visible { opacity: 1; color: var(--graphite); border-bottom-color: currentColor; }
+.gate__in { animation: gateIn .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+@keyframes gateIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes gateArt { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .gate { place-items: start center; }
+  .gate__panel { grid-template-columns: 1fr; gap: 28px; padding-block: 8px 60px; }
+  .gate__art { aspect-ratio: auto; height: 170px; border-radius: 120px 120px 4px 4px; }
+  .gate__sign { bottom: 16px; }
+  .gate__sign em { font-size: 1.4rem; }
+}
+@media (max-width: 520px) { .gate__fields { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .gate__in, .gate__art { animation: none; } }
+.gate__waves circle { transform-origin: 200px 250px; }
+.gate__art .ripple circle { transform-origin: 50% 50%; }
+@media (max-width: 860px) {
+  .gate__art .core, .gate__art .gate__waves { display: none; }
+  .gate__pass { position: static; justify-self: end; margin: -40px 0 24px; }
+}
 </style>
 </head>
 <body>
@@ -402,26 +445,41 @@ body.is-gated { overflow: hidden; }
   <div class="gate__blob gate__blob--1" aria-hidden="true"></div>
   <div class="gate__blob gate__blob--2" aria-hidden="true"></div>
   <div class="gate__blob gate__blob--3" aria-hidden="true"></div>
-  <div class="gate__card">
-    <div class="gate__ring" aria-hidden="true"><span></span></div>
-    <p class="label">Portfolio · Baptiste Laloy-Berne</p>
-    <h2 id="gate-title">Bienvenue <em>sur mon portfolio.</em></h2>
-    <p class="gate__lead">Si vous le souhaitez, présentez-vous en quelques mots&nbsp;: cela me permet de savoir qui découvre mon parcours, et de vous recontacter.</p>
-    <form class="gate__form gate__form--full" id="gate-form" novalidate>
-      <label class="sr" for="gate-first">Prénom</label>
-      <input id="gate-first" name="prenom" type="text" autocomplete="given-name" placeholder="Prénom">
-      <label class="sr" for="gate-last">Nom</label>
-      <input id="gate-last" name="nom" type="text" autocomplete="family-name" placeholder="Nom">
-      <label class="sr" for="gate-company">Entreprise</label>
-      <input id="gate-company" name="entreprise" type="text" autocomplete="organization" placeholder="Entreprise">
-      <label class="sr" for="gate-email">E-mail</label>
-      <input id="gate-email" name="email" type="email" autocomplete="email" placeholder="E-mail">
-      <button class="btn btn--solid" type="submit" id="gate-send">Entrer sur le site <span class="arrow"></span></button>
-    </form>
-    <p class="gate__err" id="gate-err" role="alert"></p>
-    <button class="gate__skip" type="button" id="gate-skip">Visiter sans remplir →</button>
-    <p class="gate__note">Tous les champs sont facultatifs. Ces informations servent uniquement à me prévenir de votre visite et ne sont jamais partagées.</p>
+  <div class="gate__panel">
+    <div class="hero__art gate__art" aria-hidden="true">
+      <div class="mist"></div>
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+        <g class="ripple">
+          <circle cx="200" cy="250" r="40"/>
+          <circle cx="200" cy="250" r="85"/>
+          <circle cx="200" cy="250" r="135"/>
+          <circle cx="200" cy="250" r="190"/>
+          <circle cx="200" cy="250" r="250"/>
+        </g>
+        <g class="waves gate__waves"><circle cx="200" cy="250" r="100"/><circle cx="200" cy="250" r="100"/><circle cx="200" cy="250" r="100"/></g>
+        <circle class="core" cx="200" cy="250" r="14" fill="rgba(255,255,255,.9)"/>
+      </svg>
+      <div class="gate__sign"><span>Baptiste</span><em>Laloy-Berne</em></div>
+    </div>
+
+    <div class="gate__body">
+      <p class="label gate__in" style="--d:.05s">Portfolio · Baptiste Laloy-Berne</p>
+      <h2 id="gate-title" class="gate__in" style="--d:.15s">Bienvenue <em>sur mon portfolio.</em></h2>
+      <p class="gate__lead gate__in" style="--d:.25s">Si vous le souhaitez, présentez-vous en quelques mots&nbsp;: cela me permet de savoir qui découvre mon parcours, et de vous recontacter.</p>
+      <form class="gate__fields" id="gate-form" novalidate>
+        <div class="field gate__in" style="--d:.35s"><input id="gate-first" name="prenom" type="text" autocomplete="given-name" placeholder=" "><label for="gate-first">Prénom <span>(facultatif)</span></label><i></i></div>
+        <div class="field gate__in" style="--d:.42s"><input id="gate-last" name="nom" type="text" autocomplete="family-name" placeholder=" "><label for="gate-last">Nom <span>(facultatif)</span></label><i></i></div>
+        <div class="field gate__in" style="--d:.49s"><input id="gate-company" name="entreprise" type="text" autocomplete="organization" placeholder=" "><label for="gate-company">Entreprise <span>(facultatif)</span></label><i></i></div>
+        <div class="field gate__in" style="--d:.56s"><input id="gate-email" name="email" type="email" autocomplete="email" placeholder=" "><label for="gate-email">E-mail <span>(facultatif)</span></label><i></i></div>
+        <div class="gate__actions gate__in" style="--d:.66s">
+          <button class="btn btn--solid gate__go" type="submit" id="gate-send">Entrer sur le site <span class="arrow"></span></button>
+        </div>
+      </form>
+      <p class="gate__err" id="gate-err" role="alert"></p>
+      <p class="gate__note gate__in" style="--d:.75s">Ces informations servent uniquement à me prévenir de votre visite et ne sont jamais partagées.</p>
+    </div>
   </div>
+  <button class="gate__pass" type="button" id="gate-skip">Accéder au site sans remplir →</button>
 </div>
 
 <header class="nav gut">
