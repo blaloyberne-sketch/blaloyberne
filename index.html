@@ -366,6 +366,34 @@ body.is-gated { overflow: hidden; }
   .pipe__card { padding: 20px 18px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .pipe__step:hover .pipe__icon, .pipe__step:hover .pipe__card { transform: none; } }
+/* Pourquoi moi : proposition de valeur */
+.vp { display: grid; gap: 14px; }
+.vp__row { --c: var(--sun); display: grid; grid-template-columns: 64px 1.15fr 48px 1fr; align-items: stretch; background: #fff; border: 1px solid var(--rule); transition: transform .35s, box-shadow .35s, border-color .35s; }
+.vp__row:hover { transform: translateY(-3px); border-color: var(--graphite); box-shadow: 0 24px 40px -30px rgba(22,24,26,.4); }
+.vp__icon { display: grid; place-items: start center; padding-top: 28px; background: var(--c); }
+.vp__icon svg { width: 26px; height: 26px; fill: none; stroke: var(--graphite); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.vp__force, .vp__gain { padding: 26px 28px 28px; display: grid; align-content: start; gap: 8px; min-width: 0; }
+.vp__k { font-size: .66rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--slate); }
+.vp__force h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -.01em; }
+.vp__force p:last-child { color: var(--slate); font-size: .95rem; }
+.vp__arrow { display: grid; place-items: center; color: var(--c); }
+.vp__arrow svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s; }
+.vp__row:hover .vp__arrow svg { transform: translateX(5px); }
+.vp__gain { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 22%, #fff), color-mix(in srgb, var(--c) 8%, #fff)); }
+.vp__gain p:last-child { font-family: var(--serif); font-size: 1.35rem; line-height: 1.3; color: var(--graphite); }
+.vp__cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 32px; background: var(--graphite); color: var(--stone); }
+.vp__cta p { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.2; }
+.vp__cta p em { color: var(--sun); }
+.vp__cta .btn { border-color: var(--stone); color: var(--stone); }
+.vp__cta .btn:hover { color: var(--graphite); border-color: var(--sun); }
+@media (max-width: 900px) {
+  .vp__row { grid-template-columns: 56px 1fr; }
+  .vp__icon { grid-row: span 2; padding-top: 24px; }
+  .vp__arrow { display: none; }
+  .vp__force, .vp__gain { padding: 22px 22px 24px; }
+  .vp__gain { border-top: 1px solid var(--rule); }
+}
+@media (prefers-reduced-motion: reduce) { .vp__row:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -532,15 +560,37 @@ body.is-gated { overflow: hidden; }
       <div class="section-head">
         <div>
           <p class="label">Pourquoi moi</p>
-          <h2>Vous cherchez quelqu'un <em>qui va au bout&nbsp;?</em></h2>
+          <h2>Ma proposition <em>de valeur.</em></h2>
         </div>
         <p>Un profil formé sur le terrain, qui connaît déjà le B2B comme le B2C, et qui a envie de s'engager, d'évoluer et de devenir meilleur à vos côtés.</p>
       </div>
-      <div class="values__grid">
-        <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>J'apprends vite.</h3><p>Des bijoux, de la quincaillerie, des saunas&nbsp;: trois produits, trois clientèles. À chaque fois, j'ai appris le produit et trouvé les bons mots. Le vôtre sera le prochain.</p></div>
-        <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Je parle à tout le monde.</h3><p>L'artisan pressé au comptoir, l'architecte exigeant, le particulier qui hésite&nbsp;: je sais à qui je parle, et comment créer la confiance.</p></div>
-        <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Je ne lâche rien.</h3><p>Je relance, je tiens mes délais, je vais chercher la signature. Et je veux progresser vite, avec vous.</p></div>
+      <div class="vp">
+        <article class="vp__row" style="--c: var(--sun)">
+          <span class="vp__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+          <div class="vp__force"><p class="vp__k">Mon atout</p><h3>Adaptabilité multi-secteurs</h3><p>Bien-être, construction, bijouterie&nbsp;: trois marchés, en B2B comme en B2C. J'assimile vite une offre, ses clients et ses arguments.</p></div>
+          <span class="vp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+          <div class="vp__gain"><p class="vp__k">Votre bénéfice</p><p>Une prise en main rapide de votre offre et un démarrage opérationnel sur le terrain.</p></div>
+        </article>
+        <article class="vp__row" style="--c: var(--sky)">
+          <span class="vp__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.9 5 5.8"/></svg></span>
+          <div class="vp__force"><p class="vp__k">Mon atout</p><h3>Vente multi-interlocuteurs</h3><p>Architectes, prescripteurs, artisans, particuliers&nbsp;: j'adapte mon argumentaire à chaque décideur et j'aligne tout le monde sur le même projet.</p></div>
+          <span class="vp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+          <div class="vp__gain"><p class="vp__k">Votre bénéfice</p><p>Des cycles de vente mieux maîtrisés et des décideurs embarqués jusqu'à la signature.</p></div>
+        </article>
+        <article class="vp__row" style="--c: var(--sage)">
+          <span class="vp__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>
+          <div class="vp__force"><p class="vp__k">Mon atout</p><h3>Discipline commerciale</h3><p>Processus structuré, relances systématiques, suivi du pipe de la découverte jusqu'au closing.</p></div>
+          <span class="vp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+          <div class="vp__gain"><p class="vp__k">Votre bénéfice</p><p>Moins d'opportunités perdues en route, plus d'affaires conclues.</p></div>
+        </article>
+        <article class="vp__row" style="--c: var(--coral)">
+          <span class="vp__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+          <div class="vp__force"><p class="vp__k">Mon atout</p><h3>Orientation résultats</h3><p>En alternance, j'apprends vite et j'accepte le feedback. Je me fixe des objectifs et je m'y tiens.</p></div>
+          <span class="vp__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span>
+          <div class="vp__gain"><p class="vp__k">Votre bénéfice</p><p>Un commercial qui monte en puissance avec vous et s'investit sur la durée.</p></div>
+        </article>
       </div>
+      <div class="vp__cta"><p>Prêt à rejoindre <em>votre équipe commerciale.</em></p><a href="#contact" class="btn btn--ghost">Me contacter <span class="arrow"></span></a></div>
     </div>
   </section>
 
@@ -679,7 +729,7 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
 
   // Apparition au défilement (seulement pour ce qui est sous la ligne de flottaison)
   if (!still && "IntersectionObserver" in window) {
-    const els = document.querySelectorAll(".section-head, .pipe__step, .row, .value, .job, .fact, .storvatt__head, .quote__name, .contact__item, .contact h2");
+    const els = document.querySelectorAll(".section-head, .pipe__step, .row, .vp__row, .job, .fact, .storvatt__head, .quote__name, .contact__item, .contact h2");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .15 });
     els.forEach((el, i) => {
       if (el.getBoundingClientRect().top > window.innerHeight * .9) {
