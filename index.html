@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baptiste Laloy-Berne</title>
+<meta name="description" content="Baptiste Laloy-Berne, commercial en alternance chez Storvatt (bains nordiques, saunas et spas). Parcours en bijouterie et en vente aux artisans du bâtiment.">
+<meta property="og:title" content="Baptiste Laloy-Berne · Commercial en alternance">
+<meta property="og:description" content="Luxe, bâtiment, bien-être : trois univers, une même exigence.">
+<meta property="og:type" content="website">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316181a'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23d9d5cd' stroke-width='1'/><circle cx='16' cy='16' r='4' fill='none' stroke='%23d9d5cd' stroke-width='1'/></svg>">
+<style>
+/* Direction : minéral nordique. Pierre claire, graphite, une note d'épicéa.
+   Motif abstrait : cercles concentriques (l'eau vue du dessus), brume, lignes fines. */
+:root {
+  --stone: #ecebe7;
+  --stone-2: #e2e0da;
+  --paper: #f6f5f2;
+  --graphite: #16181a;
+  --graphite-2: #202326;
+  --slate: #62686c;
+  --mist: #c9ccca;
+  --spruce: #2f5a4a;
+  --sun: #f2b544;
+  --peach: #f6cdb0;
+  --coral: #e8785a;
+  --sky: #a8d3e6;
+  --sage: #bcd3b4;
+  --rule: rgba(22, 24, 26, .14);
+  --rule-inv: rgba(236, 235, 231, .16);
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--graphite); font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
+.gut { padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.label { font-family: var(--sans); font-size: .72rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--slate); }
+.serif { font-family: var(--serif); font-weight: 300; }
+em { font-family: var(--serif); font-style: italic; font-weight: 300; }
+h1, h2, h3 { font-weight: 300; text-wrap: balance; }
+
+/* NAV */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--stone); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(236, 235, 231, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 20px; }
+.nav__name { font-size: .78rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; white-space: nowrap; }
+.nav__links { display: flex; gap: 34px; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+.nav__links a { position: relative; transition: color .3s; }
+.nav__links a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1px; background: var(--graphite); transition: right .4s ease; }
+.nav__links a:hover { color: var(--graphite); }
+.nav__links a:hover::after { right: 0; }
+
+/* HERO */
+.hero { padding-block: 90px 110px; position: relative; overflow: hidden; }
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; animation: float 16s ease-in-out infinite alternate; }
+.hero::before { width: 420px; height: 420px; left: -140px; top: -120px; background: rgba(242,181,68,.35); }
+.hero::after { width: 360px; height: 360px; left: 34%; bottom: -160px; background: rgba(168,211,230,.45); animation-delay: -6s; }
+.hero .wrap { position: relative; z-index: 1; }
+.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 72px; align-items: center; }
+.hero__txt { min-width: 0; }
+.hero h1 { font-family: var(--sans); font-weight: 300; font-size: clamp(2.8rem, 6.6vw, 6.2rem); line-height: 1; letter-spacing: -.035em; margin: 30px 0 34px; }
+.hero h1 em { font-size: 1.12em; letter-spacing: -.01em; }
+.hero__lead { max-width: 520px; font-size: 1.12rem; color: var(--slate); }
+.hero__lead strong { color: var(--graphite); font-weight: 400; }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 42px; }
+.btn { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; font-size: .78rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; border: 1px solid var(--graphite); transition: background .35s, color .35s; }
+.btn--solid { background: var(--graphite); color: var(--stone); }
+.btn--solid:hover { background: var(--coral); border-color: var(--coral); }
+.btn--ghost:hover { background: var(--graphite); color: var(--stone); }
+.btn .arrow { display: inline-block; width: 22px; height: 1px; background: currentColor; position: relative; }
+.btn .arrow::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+
+.hero__art { position: relative; aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; border-radius: 220px 220px 4px 4px; background: linear-gradient(160deg, #f9d9a6 0%, #f3a98a 42%, #9fcbe0 100%); box-shadow: 0 40px 80px -40px rgba(232,120,90,.45); }
+.hero__art .mist { position: absolute; inset: -20%; background:
+  radial-gradient(35% 30% at 28% 26%, rgba(255,236,170,.95), transparent 70%),
+  radial-gradient(40% 38% at 74% 70%, rgba(120,190,215,.9), transparent 70%),
+  radial-gradient(32% 30% at 70% 30%, rgba(232,120,90,.7), transparent 70%),
+  radial-gradient(30% 28% at 25% 78%, rgba(188,211,180,.9), transparent 70%);
+  filter: blur(30px); animation: drift 22s ease-in-out infinite alternate; }
+.hero__art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ripple circle { fill: none; stroke: rgba(255,255,255,.7); stroke-width: .8; transform-origin: 60% 58%; animation: breathe 9s ease-in-out infinite; }
+.ripple circle:nth-child(2) { animation-delay: -1.5s; } .ripple circle:nth-child(3) { animation-delay: -3s; } .ripple circle:nth-child(4) { animation-delay: -4.5s; } .ripple circle:nth-child(5) { animation-delay: -6s; }
+.hero__caption { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; justify-content: space-between; color: rgba(22,24,26,.7); font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; }
+
+.creds { border-top: 1px solid var(--rule); margin-top: 90px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.creds div { padding: 26px 28px 0 0; display: grid; gap: 6px; }
+.creds div + div { padding-left: 28px; border-left: 1px solid var(--rule); }
+.creds div:nth-child(1) .label::before, .creds div:nth-child(2) .label::before, .creds div:nth-child(3) .label::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; }
+.creds div:nth-child(1) .label::before { background: var(--sun); } .creds div:nth-child(2) .label::before { background: var(--coral); } .creds div:nth-child(3) .label::before { background: var(--sky); }
+.creds b { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.2; }
+
+/* STORVATT */
+.dark { background: var(--graphite); color: var(--stone); }
+.storvatt.dark { background: linear-gradient(150deg, #24463a 0%, #2f5a4a 55%, #3a6b58 100%); }
+.storvatt.dark .label, .storvatt .storvatt__intro, .storvatt .fact p { color: #d6e4db; }
+.dark .label { color: var(--mist); }
+.storvatt { padding-block: 130px; position: relative; overflow: hidden; }
+.storvatt__arc { position: absolute; right: -18vw; top: -10vw; width: 62vw; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--rule-inv); pointer-events: none; }
+.storvatt__arc::before, .storvatt__arc::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid var(--rule-inv); }
+.storvatt__arc::before { inset: 12%; } .storvatt__arc::after { inset: 26%; background: radial-gradient(circle, rgba(242,181,68,.55), rgba(232,120,90,.2) 45%, transparent 70%); border-color: transparent; animation: glow 8s ease-in-out infinite alternate; }
+.storvatt .wrap { position: relative; }
+.storvatt__head { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: end; }
+.storvatt h2 { font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 1; letter-spacing: -.035em; margin-top: 26px; }
+.storvatt__intro { color: var(--mist); font-size: 1.12rem; max-width: 500px; }
+.storvatt__intro p + p { margin-top: 16px; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 96px; border-top: 1px solid var(--rule-inv); }
+.fact { padding: 34px 32px 0 0; }
+.fact + .fact { padding-left: 32px; border-left: 1px solid var(--rule-inv); }
+.fact:nth-child(1) .fact__n { color: var(--sun); } .fact:nth-child(2) .fact__n { color: var(--peach); } .fact:nth-child(3) .fact__n { color: var(--sky); }
+.fact__n { font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 5vw, 4.4rem); line-height: 1; }
+.fact__n small { font-size: .45em; letter-spacing: .02em; }
+.fact p { color: var(--mist); margin-top: 12px; max-width: 280px; }
+
+.materials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 96px; }
+.mat { position: relative; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden; display: flex; align-items: flex-end; padding: 22px; }
+.mat span { position: relative; font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--stone); }
+.mat--inox { background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), linear-gradient(115deg, #3c4245 0%, #8e9598 38%, #c7cbcc 50%, #7b8285 62%, #353a3d 100%); }
+.mat--fibre { background: radial-gradient(120% 90% at 30% 20%, #5b6563 0%, #2b3130 70%); }
+.mat--fibre::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 75%, rgba(201,204,202,.25), transparent 45%); }
+.mat--bois { background: repeating-linear-gradient(92deg, rgba(0,0,0,.10) 0 2px, transparent 2px 9px, rgba(255,255,255,.04) 9px 10px, transparent 10px 17px), linear-gradient(160deg, #6c5543 0%, #8c7058 45%, #4b3b2f 100%); }
+.mat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,24,26,.55), transparent 55%); }
+.mat span { z-index: 1; }
+
+/* METHODE */
+.method { padding-block: 130px; }
+.section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: end; margin-bottom: 72px; }
+.section-head h2 { font-size: clamp(2.3rem, 4.8vw, 4.2rem); line-height: 1.02; letter-spacing: -.03em; margin-top: 22px; }
+.section-head p { color: var(--slate); font-size: 1.08rem; max-width: 480px; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--graphite); }
+.step { padding: 30px 28px 10px 0; display: grid; gap: 14px; align-content: start; }
+.step + .step { padding-left: 28px; border-left: 1px solid var(--rule); }
+.step__n { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--graphite); background: var(--dot); }
+.step:nth-child(1) { --dot: var(--sun); } .step:nth-child(2) { --dot: var(--peach); } .step:nth-child(3) { --dot: var(--sky); } .step:nth-child(4) { --dot: var(--sage); }
+.step { transition: transform .35s; } .step:hover { transform: translateY(-4px); }
+.step h3 { font-size: 1.45rem; letter-spacing: -.01em; }
+.step p { color: var(--slate); font-size: .98rem; }
+
+/* VOIX */
+.voices { padding-block: 0 130px; }
+.voices__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; }
+.voices h2 { font-size: clamp(2.3rem, 4.8vw, 4.2rem); line-height: 1.02; letter-spacing: -.03em; margin-top: 22px; }
+.voices__aside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 110px); }
+.voices__aside p { color: var(--slate); margin-top: 24px; max-width: 380px; }
+.rows { border-top: 1px solid var(--graphite); }
+.row { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--rule); transition: padding-left .4s ease, background .4s; }
+.row:hover { padding-left: 14px; background: linear-gradient(90deg, rgba(246,205,176,.45), transparent); }
+.row b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 14px; vertical-align: 3px; background: var(--c, var(--sun)); }
+.row:nth-child(2) { --c: var(--coral); } .row:nth-child(3) { --c: var(--sky); } .row:nth-child(4) { --c: var(--sage); } .row:nth-child(5) { --c: var(--peach); }
+.row b { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+.row span { color: var(--slate); align-self: center; }
+
+/* VALEURS */
+.values { padding-block: 120px; background: var(--stone); }
+.values__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.value:nth-child(1) { background: #fbe7c4; } .value:nth-child(2) { background: #dcecf3; } .value:nth-child(3) { background: #e3eddf; }
+.value { border-radius: 4px 4px 120px 4px; transition: transform .35s; }
+.value:hover { transform: translateY(-6px); }
+.value { background: var(--paper); padding: 46px 38px 50px; display: grid; gap: 18px; align-content: start; min-height: 300px; }
+.value__mark { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--graphite); position: relative; }
+.value__mark::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; }
+.value:nth-child(1) .value__mark::after { border: 1px solid var(--graphite); }
+.value:nth-child(2) .value__mark::after { background: var(--coral); }
+.value:nth-child(3) .value__mark::after { inset: 21px 0 auto; height: 1px; border-radius: 0; background: var(--graphite); }
+.value h3 { font-family: var(--serif); font-size: 2rem; line-height: 1.1; }
+.value p { color: var(--slate); }
+
+/* PARCOURS */
+.path { padding-block: 130px; }
+.jobs { border-top: 1px solid var(--graphite); }
+.job { display: grid; grid-template-columns: 180px 1.1fr 1fr; gap: 40px; padding: 40px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.job__when { font-size: .72rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--slate); padding-top: 10px; }
+.job h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.1; letter-spacing: -.02em; }
+.job h3 em { color: var(--slate); }
+.job__role { margin-top: 8px; font-size: .9rem; color: var(--slate); }
+.job p { color: var(--slate); }
+.job--now h3 em { color: var(--coral); }
+.job { transition: background .35s; } .job:hover { background: linear-gradient(90deg, rgba(168,211,230,.25), transparent 70%); }
+.job__tags { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); }
+
+/* CITATION */
+.quote { padding-block: 120px; text-align: center; position: relative; overflow: hidden; }
+.quote::before, .quote::after { content: ""; position: absolute; top: 50%; width: 460px; height: 460px; max-width: 110vw; border-radius: 50%; filter: blur(50px); animation: float 14s ease-in-out infinite alternate; }
+.quote::before { left: 28%; transform: translate(-50%, -50%); background: rgba(242,181,68,.4); }
+.quote::after { left: 70%; transform: translate(-50%, -50%); background: rgba(168,211,230,.5); animation-delay: -7s; }
+.quote blockquote { position: relative; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.8rem, 3.8vw, 3.1rem); line-height: 1.2; max-width: 940px; margin: 0 auto; }
+.quote cite { position: relative; display: block; margin-top: 30px; font-style: normal; }
+
+/* CONTACT */
+.contact { padding-block: 130px 110px; border-top: 1px solid var(--rule-inv); position: relative; overflow: hidden; }
+.contact::before { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(242,181,68,.45), rgba(232,120,90,.18) 50%, transparent 70%); filter: blur(20px); pointer-events: none; }
+.contact .wrap { position: relative; }
+.contact h2 em { color: var(--sun); }
+.contact .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 72px; align-items: end; }
+.contact h2 { font-size: clamp(2.8rem, 7vw, 6.4rem); line-height: .98; letter-spacing: -.04em; margin-top: 24px; }
+.contact__list { display: grid; border-top: 1px solid var(--rule-inv); }
+.contact__item { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--rule-inv); min-width: 0; }
+.contact__item .label { display: block; margin-bottom: 6px; }
+.contact__val { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.7rem); overflow-wrap: anywhere; user-select: all; }
+.mini { font-family: var(--sans); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; border: 1px solid var(--rule-inv); background: transparent; color: var(--stone); cursor: pointer; white-space: nowrap; transition: background .3s, color .3s; }
+.mini:hover { background: var(--sun); border-color: var(--sun); color: var(--graphite); }
+.footer { padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--rule-inv); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--mist); }
+.footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ===== INTERACTIONS ===== */
+.hero__art { --mx: 0; --my: 0; transform: perspective(1000px) rotateY(calc(var(--mx) * 7deg)) rotateX(calc(var(--my) * -7deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s; will-change: transform; }
+.hero__art:hover { box-shadow: 0 50px 100px -40px rgba(232,120,90,.6); }
+.hero__art .mist { translate: calc(var(--mx) * -30px) calc(var(--my) * -30px); transition: translate .6s ease-out; }
+.hero__art svg { translate: calc(var(--mx) * 18px) calc(var(--my) * 18px); transition: translate .6s ease-out; }
+.waves circle { fill: none; stroke: rgba(255,255,255,.9); stroke-width: 1.2; transform-box: view-box; transform-origin: 240px 290px; animation: wave 6s cubic-bezier(.2,.6,.3,1) infinite; opacity: 0; }
+.waves circle:nth-child(2) { animation-delay: -2s; } .waves circle:nth-child(3) { animation-delay: -4s; }
+.hero__art:hover .waves circle { animation-duration: 3s; }
+.core { transform-box: fill-box; transform-origin: center; animation: pulse 2.6s ease-in-out infinite; }
+.hero__art .spot { position: absolute; width: 220px; height: 220px; border-radius: 50%; left: calc(var(--px, 50) * 1%); top: calc(var(--py, 50) * 1%); transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255,255,255,.55), transparent 65%); opacity: 0; transition: opacity .4s; pointer-events: none; mix-blend-mode: soft-light; }
+.hero__art:hover .spot { opacity: 1; }
+.hero__caption span { display: inline-flex; gap: .5em; }
+.hero__caption span { animation: captionIn 1s .6s both; }
+.hero__caption span:last-child { animation-delay: .9s; }
+
+.hero h1 em { background: linear-gradient(100deg, var(--graphite) 0%, var(--graphite) 35%, var(--coral) 50%, var(--sun) 58%, var(--graphite) 72%, var(--graphite) 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s ease-in-out infinite; }
+
+.btn { position: relative; overflow: hidden; translate: var(--bx, 0) var(--by, 0); transition: background .35s, color .35s, translate .25s ease-out; }
+.btn::before { content: ""; position: absolute; inset: 0; background: var(--sun); transform: translateY(101%); transition: transform .45s cubic-bezier(.7,0,.2,1); z-index: -1; }
+.btn { isolation: isolate; }
+.btn--ghost:hover { background: transparent; color: var(--graphite); border-color: var(--sun); }
+.btn--ghost:hover::before { transform: translateY(0); }
+.btn:hover .arrow { animation: nudge .8s ease-in-out infinite; }
+
+.creds div { transition: transform .35s; } .creds div:hover { transform: translateY(-4px); }
+.creds .label::before { transition: transform .35s; } .creds div:hover .label::before { transform: scale(1.8); }
+
+.fact { transition: transform .4s; } .fact:hover { transform: translateY(-6px); }
+.fact__n { transition: letter-spacing .4s, transform .4s; display: inline-block; } .fact:hover .fact__n { transform: scale(1.06); transform-origin: left bottom; }
+
+.step:hover .step__n { animation: pop .6s ease; }
+.row b::before { transition: transform .35s; } .row:hover b::before { transform: scale(1.7); }
+.value { --rx: 0; --ry: 0; transform: perspective(800px) rotateX(calc(var(--ry) * -6deg)) rotateY(calc(var(--rx) * 6deg)); transition: transform .4s ease-out, box-shadow .4s; }
+.value:hover { box-shadow: 0 30px 60px -30px rgba(22,24,26,.25); }
+.value:hover .value__mark { animation: spinMark 1.2s ease; }
+.job h3 { transition: transform .4s; } .job:hover h3 { transform: translateX(10px); }
+.quote blockquote { transition: transform .6s; } .quote:hover blockquote { transform: scale(1.02); }
+.contact__item { transition: padding-left .4s; } .contact__item:hover { padding-left: 12px; }
+
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.hero__caption .w { font-weight: 500; display: inline-block; padding: 6px 10px; margin: -6px -4px; border-radius: 999px; animation: word 6s ease-in-out infinite; }
+.hero__caption .w:nth-of-type(1) { animation-delay: 0s; }
+.hero__caption span:last-child .w:first-child { animation-delay: 2s; }
+.hero__caption span:last-child .w:last-child { animation-delay: 4s; }
+@keyframes word { 0%, 30%, 100% { background: transparent; color: rgba(22,24,26,.7); transform: translateY(0); letter-spacing: .24em; } 8%, 22% { background: rgba(255,255,255,.85); color: var(--graphite); transform: translateY(-6px); letter-spacing: .32em; } }
+@keyframes wave { 0% { transform: scale(.05); opacity: 0; } 10% { opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.5); } }
+@keyframes sheen { 0% { background-position: 100% 0; } 60%,100% { background-position: 0% 0; } }
+@keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.25) rotate(-8deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes spinMark { to { transform: rotate(360deg); } }
+@keyframes captionIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.gate { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow-y: auto; padding: calc(env(safe-area-inset-top, 0px) + 24px) max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(20px, env(safe-area-inset-left, 0px)); background: var(--paper); transition: opacity .7s ease, visibility .7s; }
+.gate[hidden] { display: none !important; }
+.gate.is-out { opacity: 0; visibility: hidden; }
+.gate__blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; animation: float 14s ease-in-out infinite alternate; }
+.gate__blob--1 { width: 480px; height: 480px; left: -120px; top: -120px; background: rgba(242,181,68,.45); }
+.gate__blob--2 { width: 420px; height: 420px; right: -100px; bottom: -120px; background: rgba(168,211,230,.6); animation-delay: -5s; }
+.gate__blob--3 { width: 300px; height: 300px; right: 20%; top: 10%; background: rgba(232,120,90,.3); animation-delay: -9s; }
+.gate__card { position: relative; width: 100%; max-width: 560px; text-align: center; animation: captionIn 1s ease both; }
+.gate__ring { width: 92px; height: 92px; margin: 0 auto 30px; border-radius: 50%; background: linear-gradient(160deg, #f9d9a6, #f3a98a 50%, #9fcbe0); position: relative; box-shadow: 0 20px 50px -20px rgba(232,120,90,.6); }
+.gate__ring::before, .gate__ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(232,120,90,.5); animation: ringOut 3s ease-out infinite; }
+.gate__ring::after { animation-delay: -1.5s; }
+.gate__ring span { position: absolute; inset: 38%; border-radius: 50%; background: #fff; }
+.gate h2 { font-family: var(--sans); font-weight: 300; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: -.03em; margin-top: 18px; }
+.gate h2 em { color: var(--coral); }
+.gate__lead { color: var(--slate); margin: 18px auto 34px; max-width: 440px; }
+.gate__form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.gate__form input { flex: 1 1 260px; min-width: 0; padding: 16px 20px; font: inherit; font-weight: 400; color: var(--graphite); background: rgba(255,255,255,.8); border: 1px solid var(--rule); border-radius: 0; outline: none; transition: border-color .3s, box-shadow .3s; }
+.gate__form input:focus { border-color: var(--coral); box-shadow: 0 0 0 4px rgba(232,120,90,.15); }
+.gate__form .btn { cursor: pointer; font-family: var(--sans); }
+.gate__skip { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; font: inherit; font-size: .78rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); background: rgba(255,255,255,.6); border: 1px dashed rgba(22,24,26,.35); border-radius: 999px; cursor: pointer; transition: background .3s, border-color .3s; }
+.gate__skip:hover { background: #fff; border-color: var(--graphite); }
+.gate__note { margin: 22px auto 0; font-size: .8rem; color: var(--slate); max-width: 420px; }
+.gate__err { min-height: 1.4em; margin-top: 10px; font-size: .85rem; color: #b4432a; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body.is-gated { overflow: hidden; }
+@keyframes ringOut { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes float { 0% { translate: 0 0; } 100% { translate: 40px -30px; } }
+@keyframes glow { 0% { opacity: .7; scale: 1; } 100% { opacity: 1; scale: 1.08; } }
+@keyframes drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-6%, 4%) scale(1.08); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.06); opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; } .hero__art, .value { transform: none !important; } .hero h1 em { color: var(--graphite); background: none; } }
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .hero .wrap, .storvatt__head, .section-head, .voices__grid, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
+  .hero__art { aspect-ratio: 16 / 11; border-radius: 160px 160px 4px 4px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(3) { padding-left: 0; border-left: 0; }
+  .step:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .voices__aside { position: static; }
+  .job { grid-template-columns: 1fr; gap: 12px; }
+  .job__when { padding-top: 0; }
+  .values__grid { grid-template-columns: 1fr; }
+  .value { min-height: 0; }
+}
+@media (max-width: 680px) {
+  .nav__links a:not(:last-child) { display: none; }
+  .nav__name { letter-spacing: .18em; font-size: .7rem; }
+  .hero { padding-block: 56px 80px; }
+  .creds, .facts { grid-template-columns: 1fr; }
+  .creds div, .fact { padding: 20px 0; }
+  .creds div + div, .fact + .fact { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  .fact + .fact { border-top-color: var(--rule-inv); }
+  .materials { grid-template-columns: 1fr; }
+  .mat { aspect-ratio: 16 / 7; }
+  .steps { grid-template-columns: 1fr; }
+  .step, .step + .step { padding: 24px 0; border-left: 0; }
+  .step + .step { border-top: 1px solid var(--rule); }
+  .row { grid-template-columns: 1fr; gap: 4px; }
+  .storvatt, .method, .path, .contact { padding-block: 90px; }
+  .voices { padding-block: 0 90px; }
+  .values, .quote { padding-block: 80px; }
+  .storvatt__arc { width: 120vw; right: -60vw; top: -20vw; }
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+  <div class="gate__blob gate__blob--1" aria-hidden="true"></div>
+  <div class="gate__blob gate__blob--2" aria-hidden="true"></div>
+  <div class="gate__blob gate__blob--3" aria-hidden="true"></div>
+  <div class="gate__card">
+    <div class="gate__ring" aria-hidden="true"><span></span></div>
+    <p class="label">Portfolio · Baptiste Laloy-Berne</p>
+    <h2 id="gate-title">Bienvenue <em>sur mon portfolio.</em></h2>
+    <p class="gate__lead">Si vous le souhaitez, laissez votre e-mail&nbsp;: cela me permet de savoir qui découvre mon parcours, et de vous recontacter.</p>
+    <form class="gate__form" id="gate-form" novalidate>
+      <label for="gate-email" class="sr">Votre e-mail (facultatif)</label>
+      <input id="gate-email" name="email" type="email" autocomplete="email" placeholder="votre@email.com (facultatif)">
+      <button class="btn btn--solid" type="submit" id="gate-send">Entrer <span class="arrow"></span></button>
+    </form>
+    <p class="gate__err" id="gate-err" role="alert"></p>
+    <button class="gate__skip" type="button" id="gate-skip">Visiter sans laisser mon e-mail →</button>
+    <p class="gate__note">L'e-mail est facultatif. Il sert uniquement à me prévenir de votre visite et n'est jamais partagé.</p>
+  </div>
+</div>
+
+<header class="nav gut">
+  <div class="wrap">
+    <a href="#top" class="nav__name">Baptiste Laloy-Berne</a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#profil">Profil</a>
+      <a href="#methode">Méthode</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero gut">
+    <div class="wrap">
+      <div class="hero__txt">
+        <p class="label">Commercial en alternance · Storvatt</p>
+        <h1>Baptiste <em>Laloy-Berne.</em></h1>
+        <p class="hero__lead">Commercial en alternance, j'apprends chaque jour à <strong>construire des relations de confiance</strong> avec les architectes, les professionnels et les clients, sur des projets où chaque détail compte.</p>
+        <div class="cta">
+          <a href="#contact" class="btn btn--solid">Me contacter <span class="arrow"></span></a>
+          <a href="https://www.linkedin.com/in/baptiste-laloy-berne-12998b312/" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <div class="mist"></div>
+        <div class="spot"></div>
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <g class="ripple">
+            <circle cx="240" cy="290" r="40"/>
+            <circle cx="240" cy="290" r="85"/>
+            <circle cx="240" cy="290" r="135"/>
+            <circle cx="240" cy="290" r="190"/>
+            <circle cx="240" cy="290" r="250"/>
+          </g>
+          <g class="waves"><circle cx="240" cy="290" r="100"/><circle cx="240" cy="290" r="100"/><circle cx="240" cy="290" r="100"/></g>
+          <circle class="core" cx="240" cy="290" r="14" fill="rgba(255,255,255,.9)"/>
+          
+        </svg>
+        <div class="hero__caption"><span><b class="w">Écoute</b></span><span><b class="w">Précision</b> · <b class="w">Engagement</b></span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="creds">
+        <div><span class="label">Ce que j'apprends</span><b>Vente projet &amp; prescription</b></div>
+        <div><span class="label">Mes expériences</span><b>Bijouterie · Bâtiment · Bien-être</b></div>
+        <div><span class="label">Aujourd'hui</span><b>Alternant commercial chez Storvatt</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="storvatt dark gut" id="profil">
+    <div class="storvatt__arc" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="storvatt__head">
+        <div>
+          <p class="label">Profil</p>
+          <h2>Apprendre <em>au contact des gens.</em></h2>
+        </div>
+        <div class="storvatt__intro">
+          <p>J'ai appris la vente dans trois univers très différents&nbsp;: la bijouterie, la vente de fournitures aux artisans du bâtiment, puis aujourd'hui les bains nordiques, saunas et spas haut de gamme, en alternance.</p>
+          <p>Chacune m'a appris quelque chose. Aujourd'hui, je réunis tout&nbsp;: écouter, comprendre chaque interlocuteur et l'accompagner jusqu'au bout de son projet.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><div class="fact__n">3</div><p>univers découverts&nbsp;: la bijouterie, le bâtiment et le bien-être.</p></div>
+        <div class="fact"><div class="fact__n"><em>B2B</em> &amp; <em>B2C</em></div><p>des artisans et architectes jusqu'aux particuliers.</p></div>
+        <div class="fact"><div class="fact__n"><em>Terrain</em></div><p>au contact des clients et des projets, pour apprendre en situation réelle.</p></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- METHODE -->
+  <section class="method gut" id="methode">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">Ma façon de travailler</p>
+          <h2>Accompagner <em>pas à pas.</em></h2>
+        </div>
+        <p>Ce que j'ai retenu jusqu'ici&nbsp;: un projet se joue sur la confiance. Je suis disponible et présent pour mes clients, du premier échange jusqu'à la livraison.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__n">i.</span><h3>Écouter</h3><p>Le lieu, l'usage, l'esthétique recherchée, le budget. Comprendre avant de proposer.</p></li>
+        <li class="step"><span class="step__n">ii.</span><h3>Construire</h3><p>Chercher la bonne solution avec le client et l'architecte&nbsp;: produit, matières, options, budget.</p></li>
+        <li class="step"><span class="step__n">iii.</span><h3>Proposer</h3><p>Vérifier la faisabilité avec l'équipe et présenter une offre claire et chiffrée.</p></li>
+        <li class="step"><span class="step__n">iv.</span><h3>Suivre</h3><p>Faire le lien avec les équipes, suivre les délais et rester disponible après la vente.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- INTERLOCUTEURS -->
+  <section class="voices gut">
+    <div class="wrap voices__grid">
+      <div class="voices__aside">
+        <p class="label">Ce que j'apprends chez Storvatt</p>
+        <h2>Une vente <em>à plusieurs voix.</em></h2>
+        <p>Chaque projet réunit des interlocuteurs aux attentes différentes. J'apprends à comprendre ce qui compte pour chacun.</p>
+      </div>
+      <div class="rows">
+        <div class="row"><b>Architectes</b><span>L'intégration au lieu, la cohérence esthétique, le détail des finitions.</span></div>
+        <div class="row"><b>Maîtres d'ouvrage</b><span>Le budget, le planning, la pérennité de l'investissement.</span></div>
+        <div class="row"><b>Bureaux d'études</b><span>Les contraintes techniques, les normes, la performance.</span></div>
+        <div class="row"><b>Installateurs</b><span>La faisabilité, les accès, les raccordements et les délais.</span></div>
+        <div class="row"><b>Clients</b><span>Le confort, l'usage, l'émotion d'un achat qui compte.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALEURS -->
+  <section class="values gut">
+    <div class="wrap values__grid">
+      <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Discrétion</h3><p>Écouter avant de parler, avec tact. C'est ce que la bijouterie m'a appris en premier.</p></div>
+      <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Précision</h3><p>Une cote, une finition, un délai&nbsp;: je fais attention aux détails, parce qu'ils comptent pour le client.</p></div>
+      <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Engagement</h3><p>Tenir ce que je dis, et suivre mes clients jusqu'au bout.</p></div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="path gut" id="parcours">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">Parcours</p>
+          <h2>Trois expériences, <em>un même fil.</em></h2>
+        </div>
+        <p>La bijouterie m'a appris le sens du service, la quincaillerie le terrain et les artisans du bâtiment. Aujourd'hui, je m'appuie sur les deux en alternance.</p>
+      </div>
+      <div class="jobs">
+        <article class="job job--now">
+          <p class="job__when">Aujourd'hui</p>
+          <div><h3>Storvatt <em>· Commercial en alternance</em></h3><p class="job__role">Bains nordiques, saunas &amp; spas haut de gamme</p></div>
+          <div><p>Je participe à la vente de projets sur mesure auprès des architectes, des professionnels et des particuliers, de l'étude à l'installation.</p><div class="job__tags"><span>Vente projet</span><span>Prescription</span><span>Sur mesure</span></div></div>
+        </article>
+        <article class="job">
+          <p class="job__when">Auparavant</p>
+          <div><h3>Trenois Decamps <em>· Vendeur B2B</em></h3><p class="job__role">Quincaillerie &amp; fournitures du bâtiment</p></div>
+          <div><p>Conseil et vente auprès des artisans et des entreprises du bâtiment, au comptoir et en devis. J'y ai appris le terrain et l'importance d'un délai tenu.</p><div class="job__tags"><span>B2B</span><span>Technique</span><span>Fidélisation</span></div></div>
+        </article>
+        <article class="job">
+          <p class="job__when">Origines</p>
+          <div><h3>Maty <em>· Vendeur conseil</em></h3><p class="job__role">Bijouterie</p></div>
+          <div><p>Ma première expérience de vente&nbsp;: conseiller des clients sur des achats qui comptent pour eux, avec écoute et soin du service.</p><div class="job__tags"><span>Luxe</span><span>Conseil</span><span>Expérience client</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITATION -->
+  <section class="quote gut" aria-label="Citation">
+    <blockquote>«&nbsp;Un bijou, une fourniture ou un sauna&nbsp;: quel que soit le produit, je cherche d'abord à mériter la confiance du client.&nbsp;»</blockquote>
+    <cite class="label">Baptiste Laloy-Berne</cite>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact dark gut" id="contact">
+    <div class="wrap">
+      <div>
+        <p class="label">Contact</p>
+        <h2>Travaillons <em>ensemble.</em></h2>
+      </div>
+      <div class="contact__list">
+        <div class="contact__item">
+          <div><span class="label">E-mail</span><a class="contact__val" id="mail" href="mailto:b.laloyberne@gmail.com">b.laloyberne@gmail.com</a></div>
+          <button class="mini" type="button" id="copy">Copier</button>
+        </div>
+        <div class="contact__item">
+          <div><span class="label">LinkedIn</span><span class="contact__val">Baptiste Laloy-Berne</span></div>
+          <a class="mini" href="https://www.linkedin.com/in/baptiste-laloy-berne-12998b312/" target="_blank" rel="noopener">Voir le profil ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer dark gut">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Baptiste Laloy-Berne</span>
+    <span>Commercial en alternance · Storvatt</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+// Page d'accueil : e-mail facultatif + notification par mail (via Formspree)
+// Remplacer VOTRE_ID par l'identifiant du formulaire créé sur formspree.io
+const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
+(function () {
+  const KEY = "portfolio-gate-done";
+  const gate = document.getElementById("gate");
+  let done = false;
+  try { done = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (done) return;
+  gate.hidden = false; document.body.classList.add("is-gated");
+  setTimeout(() => { try { document.getElementById("gate-email").focus({ preventScroll: true }); } catch (e) {} }, 400);
+
+  function enter() {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    gate.classList.add("is-out"); document.body.classList.remove("is-gated");
+    setTimeout(() => { gate.hidden = true; }, 750);
+  }
+  document.getElementById("gate-skip").addEventListener("click", enter);
+  gate.addEventListener("keydown", (e) => { if (e.key === "Escape") enter(); });
+
+  document.getElementById("gate-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const input = document.getElementById("gate-email"), err = document.getElementById("gate-err");
+    const email = input.value.trim();
+    if (!email) { enter(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Cette adresse ne semble pas valide. Vérifiez-la, ou visitez sans e-mail."; input.focus(); return; }
+    err.textContent = "";
+    if (!NOTIFY_URL.includes("VOTRE_ID")) {
+      try {
+        fetch(NOTIFY_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: "Nouvelle visite sur ton portfolio : " + email,
+            email: email,
+            date: new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "short" }),
+            provenance: document.referrer || "lien direct (LinkedIn, message…)",
+            appareil: navigator.userAgent
+          }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (e2) {}
+    }
+    enter();
+  });
+})();
+(function () {
+  const btn = document.getElementById("copy"), mail = "b.laloyberne@gmail.com";
+  btn.addEventListener("click", function () {
+    const done = () => { btn.textContent = "Copié"; setTimeout(() => (btn.textContent = "Copier"), 1800); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById("mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Sélectionné"; };
+    try { navigator.clipboard.writeText(mail).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+(function () {
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Apparition au défilement (seulement pour ce qui est sous la ligne de flottaison)
+  if (!still && "IntersectionObserver" in window) {
+    const els = document.querySelectorAll(".section-head, .step, .row, .value, .job, .fact, .storvatt__head, .quote blockquote, .contact__item, .contact h2");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .15 });
+    els.forEach((el, i) => {
+      if (el.getBoundingClientRect().top > window.innerHeight * .9) {
+        el.classList.add("reveal"); el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el);
+      }
+    });
+  }
+  if (still || !fine) return;
+
+  // Image d'accueil : inclinaison 3D, halo et ondes qui suivent la souris
+  const hero = document.querySelector(".hero"), art = document.querySelector(".hero__art");
+  hero.addEventListener("mousemove", (e) => {
+    const r = art.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+    const y = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+    art.style.setProperty("--mx", Math.max(-1, Math.min(1, x)).toFixed(3));
+    art.style.setProperty("--my", Math.max(-1, Math.min(1, y)).toFixed(3));
+    art.style.setProperty("--px", ((e.clientX - r.left) / r.width * 100).toFixed(1));
+    art.style.setProperty("--py", ((e.clientY - r.top) / r.height * 100).toFixed(1));
+  });
+  hero.addEventListener("mouseleave", () => { art.style.setProperty("--mx", 0); art.style.setProperty("--my", 0); });
+
+  // Cartes valeurs qui s'inclinent
+  document.querySelectorAll(".value").forEach((v) => {
+    v.addEventListener("mousemove", (e) => { const r = v.getBoundingClientRect(); v.style.setProperty("--rx", ((e.clientX - r.left) / r.width - .5) * 2); v.style.setProperty("--ry", ((e.clientY - r.top) / r.height - .5) * 2); });
+    v.addEventListener("mouseleave", () => { v.style.setProperty("--rx", 0); v.style.setProperty("--ry", 0); });
+  });
+
+  // Boutons aimantés
+  document.querySelectorAll(".btn").forEach((b) => {
+    b.addEventListener("mousemove", (e) => { const r = b.getBoundingClientRect(); b.style.setProperty("--bx", ((e.clientX - r.left - r.width / 2) * .25) + "px"); b.style.setProperty("--by", ((e.clientY - r.top - r.height / 2) * .35) + "px"); });
+    b.addEventListener("mouseleave", () => { b.style.setProperty("--bx", "0px"); b.style.setProperty("--by", "0px"); });
+  });
+
+})();
+</script>
+</body>
+</html>
