@@ -140,6 +140,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .step { padding: 30px 28px 10px 0; display: grid; gap: 14px; align-content: start; }
 .step + .step { padding-left: 28px; border-left: 1px solid var(--rule); }
 .step__n { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--graphite); background: var(--dot); }
+.steps--5 { grid-template-columns: repeat(5, 1fr); }
+.step:nth-child(5) { --dot: var(--coral); }
 .step:nth-child(1) { --dot: var(--sun); } .step:nth-child(2) { --dot: var(--peach); } .step:nth-child(3) { --dot: var(--sky); } .step:nth-child(4) { --dot: var(--sage); }
 .step { transition: transform .35s; } .step:hover { transform: translateY(-4px); }
 .step h3 { font-size: 1.45rem; letter-spacing: -.01em; }
@@ -247,7 +249,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .value:hover { box-shadow: 0 30px 60px -30px rgba(22,24,26,.25); }
 .value:hover .value__mark { animation: spinMark 1.2s ease; }
 .job h3 { transition: transform .4s; } .job:hover h3 { transform: translateX(10px); }
-.quote blockquote { transition: transform .6s; } .quote:hover blockquote { transform: scale(1.02); }
+.quote { background: linear-gradient(120deg, #fbe7c4 0%, #f6cdb0 40%, #dcecf3 100%); }
+.quote__name { position: relative; z-index: 1; font-family: var(--sans); font-weight: 300; font-size: clamp(2.6rem, 9vw, 8rem); line-height: 1; letter-spacing: -.04em; transition: transform .6s; }
+.quote__name em { color: var(--coral); letter-spacing: -.01em; }
+.quote:hover .quote__name { transform: scale(1.02); }
 .contact__item { transition: padding-left .4s; } .contact__item:hover { padding-left: 12px; }
 
 
@@ -288,6 +293,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .gate__skip { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; font: inherit; font-size: .78rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); background: rgba(255,255,255,.6); border: 1px dashed rgba(22,24,26,.35); border-radius: 999px; cursor: pointer; transition: background .3s, border-color .3s; }
 .gate__skip:hover { background: #fff; border-color: var(--graphite); }
 .gate__note { margin: 22px auto 0; font-size: .8rem; color: var(--slate); max-width: 420px; }
+.gate__form--full { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
+.gate__form--full input { flex: none; width: 100%; }
+.gate__form--full .btn { grid-column: 1 / -1; justify-content: center; }
+@media (max-width: 520px) { .gate__form--full { grid-template-columns: 1fr; } }
 .gate__err { min-height: 1.4em; margin-top: 10px; font-size: .85rem; color: #b4432a; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 body.is-gated { overflow: hidden; }
@@ -303,7 +312,8 @@ body.is-gated { overflow: hidden; }
   .hero .wrap, .storvatt__head, .section-head, .voices__grid, .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
   .hero__art { aspect-ratio: 16 / 11; border-radius: 160px 160px 4px 4px; }
   .steps { grid-template-columns: 1fr 1fr; }
-  .step:nth-child(3) { padding-left: 0; border-left: 0; }
+  .steps--5 { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(odd) { padding-left: 0; border-left: 0; }
   .step:nth-child(n+3) { border-top: 1px solid var(--rule); }
   .voices__aside { position: static; }
   .job { grid-template-columns: 1fr; gap: 12px; }
@@ -321,7 +331,7 @@ body.is-gated { overflow: hidden; }
   .fact + .fact { border-top-color: var(--rule-inv); }
   .materials { grid-template-columns: 1fr; }
   .mat { aspect-ratio: 16 / 7; }
-  .steps { grid-template-columns: 1fr; }
+  .steps, .steps--5 { grid-template-columns: 1fr; }
   .step, .step + .step { padding: 24px 0; border-left: 0; }
   .step + .step { border-top: 1px solid var(--rule); }
   .row { grid-template-columns: 1fr; gap: 4px; }
@@ -342,15 +352,21 @@ body.is-gated { overflow: hidden; }
     <div class="gate__ring" aria-hidden="true"><span></span></div>
     <p class="label">Portfolio · Baptiste Laloy-Berne</p>
     <h2 id="gate-title">Bienvenue <em>sur mon portfolio.</em></h2>
-    <p class="gate__lead">Si vous le souhaitez, laissez votre e-mail&nbsp;: cela me permet de savoir qui découvre mon parcours, et de vous recontacter.</p>
-    <form class="gate__form" id="gate-form" novalidate>
-      <label for="gate-email" class="sr">Votre e-mail (facultatif)</label>
-      <input id="gate-email" name="email" type="email" autocomplete="email" placeholder="votre@email.com (facultatif)">
-      <button class="btn btn--solid" type="submit" id="gate-send">Entrer <span class="arrow"></span></button>
+    <p class="gate__lead">Si vous le souhaitez, présentez-vous en quelques mots&nbsp;: cela me permet de savoir qui découvre mon parcours, et de vous recontacter.</p>
+    <form class="gate__form gate__form--full" id="gate-form" novalidate>
+      <label class="sr" for="gate-first">Prénom</label>
+      <input id="gate-first" name="prenom" type="text" autocomplete="given-name" placeholder="Prénom">
+      <label class="sr" for="gate-last">Nom</label>
+      <input id="gate-last" name="nom" type="text" autocomplete="family-name" placeholder="Nom">
+      <label class="sr" for="gate-company">Entreprise</label>
+      <input id="gate-company" name="entreprise" type="text" autocomplete="organization" placeholder="Entreprise">
+      <label class="sr" for="gate-email">E-mail</label>
+      <input id="gate-email" name="email" type="email" autocomplete="email" placeholder="E-mail">
+      <button class="btn btn--solid" type="submit" id="gate-send">Entrer sur le site <span class="arrow"></span></button>
     </form>
     <p class="gate__err" id="gate-err" role="alert"></p>
-    <button class="gate__skip" type="button" id="gate-skip">Visiter sans laisser mon e-mail →</button>
-    <p class="gate__note">L'e-mail est facultatif. Il sert uniquement à me prévenir de votre visite et n'est jamais partagé.</p>
+    <button class="gate__skip" type="button" id="gate-skip">Visiter sans remplir →</button>
+    <p class="gate__note">Tous les champs sont facultatifs. Ces informations servent uniquement à me prévenir de votre visite et ne sont jamais partagées.</p>
   </div>
 </div>
 
@@ -400,8 +416,8 @@ body.is-gated { overflow: hidden; }
     </div>
     <div class="wrap">
       <div class="creds">
-        <div><span class="label">Ce que j'apprends</span><b>Vente projet &amp; prescription</b></div>
-        <div><span class="label">Mes expériences</span><b>Bijouterie · Bâtiment · Bien-être</b></div>
+        <div><span class="label">Ce que j'apprends</span><b>Prospection · Négociation · Closing</b></div>
+        <div><span class="label">Mes expériences</span><b>Storvatt (bien-être) · Trenois Decamps (bâtiment) · Maty (bijouterie)</b></div>
         <div><span class="label">Aujourd'hui</span><b>Alternant commercial chez Storvatt</b></div>
       </div>
     </div>
@@ -417,13 +433,13 @@ body.is-gated { overflow: hidden; }
           <h2>Apprendre <em>au contact des gens.</em></h2>
         </div>
         <div class="storvatt__intro">
-          <p>J'ai appris la vente dans trois univers très différents&nbsp;: la bijouterie, la vente de fournitures aux artisans du bâtiment, puis aujourd'hui les bains nordiques, saunas et spas haut de gamme, en alternance.</p>
-          <p>Chacune m'a appris quelque chose. Aujourd'hui, je réunis tout&nbsp;: écouter, comprendre chaque interlocuteur et l'accompagner jusqu'au bout de son projet.</p>
+          <p>J'ai appris la vente dans trois univers très différents&nbsp;: le bien-être chez Storvatt, le bâtiment chez Trenois Decamps et la bijouterie chez Maty.</p>
+          <p>Chacun m'a appris une étape du processus commercial que je suis aujourd'hui. Le bien-être, la vente de projet&nbsp;: construire une proposition et négocier avec plusieurs interlocuteurs. Le bâtiment, la relation B2B&nbsp;: réactivité, relance et fidélisation. La bijouterie, la phase de découverte&nbsp;: questionner, écouter et comprendre le vrai besoin du client.</p>
         </div>
       </div>
 
       <div class="facts">
-        <div class="fact"><div class="fact__n">3</div><p>univers découverts&nbsp;: la bijouterie, le bâtiment et le bien-être.</p></div>
+        <div class="fact"><div class="fact__n">3</div><p>univers découverts&nbsp;: le bien-être, le bâtiment et la bijouterie.</p></div>
         <div class="fact"><div class="fact__n"><em>B2B</em> &amp; <em>B2C</em></div><p>des artisans et architectes jusqu'aux particuliers.</p></div>
         <div class="fact"><div class="fact__n"><em>Terrain</em></div><p>au contact des clients et des projets, pour apprendre en situation réelle.</p></div>
       </div>
@@ -436,16 +452,17 @@ body.is-gated { overflow: hidden; }
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="label">Ma façon de travailler</p>
-          <h2>Accompagner <em>pas à pas.</em></h2>
+          <p class="label">Mon processus commercial</p>
+          <h2>De la découverte <em>à la signature.</em></h2>
         </div>
-        <p>Ce que j'ai retenu jusqu'ici&nbsp;: un projet se joue sur la confiance. Je suis disponible et présent pour mes clients, du premier échange jusqu'à la livraison.</p>
+        <p>Je suis un processus de vente structuré en cinq étapes. C'est ce cadre qui me permet d'être efficace tout en gardant le client au centre, du premier rendez-vous jusqu'à la signature.</p>
       </div>
-      <ol class="steps">
-        <li class="step"><span class="step__n">i.</span><h3>Écouter</h3><p>Le lieu, l'usage, l'esthétique recherchée, le budget. Comprendre avant de proposer.</p></li>
-        <li class="step"><span class="step__n">ii.</span><h3>Construire</h3><p>Chercher la bonne solution avec le client et l'architecte&nbsp;: produit, matières, options, budget.</p></li>
-        <li class="step"><span class="step__n">iii.</span><h3>Proposer</h3><p>Vérifier la faisabilité avec l'équipe et présenter une offre claire et chiffrée.</p></li>
-        <li class="step"><span class="step__n">iv.</span><h3>Suivre</h3><p>Faire le lien avec les équipes, suivre les délais et rester disponible après la vente.</p></li>
+      <ol class="steps steps--5">
+        <li class="step"><span class="step__n">i.</span><h3>Découverte</h3><p>Questionner et écouter pour qualifier le besoin&nbsp;: usage, budget, délais, décideurs.</p></li>
+        <li class="step"><span class="step__n">ii.</span><h3>Construction de l'offre</h3><p>Bâtir la solution adaptée avec le client et les prescripteurs&nbsp;: architectes, bureaux d'études.</p></li>
+        <li class="step"><span class="step__n">iii.</span><h3>Proposition commerciale</h3><p>Présenter une offre claire, chiffrée et argumentée, puis traiter les objections.</p></li>
+        <li class="step"><span class="step__n">iv.</span><h3>Suivi &amp; relance</h3><p>Relancer au bon moment, lever les derniers freins et garder le projet en mouvement.</p></li>
+        <li class="step"><span class="step__n">v.</span><h3>Négociation &amp; closing</h3><p>Négocier, conclure la signature, puis assurer le suivi pour fidéliser le client.</p></li>
       </ol>
     </div>
   </section>
@@ -468,12 +485,21 @@ body.is-gated { overflow: hidden; }
     </div>
   </section>
 
-  <!-- VALEURS -->
-  <section class="values gut">
-    <div class="wrap values__grid">
-      <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Discrétion</h3><p>Écouter avant de parler, avec tact. C'est ce que la bijouterie m'a appris en premier.</p></div>
-      <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Précision</h3><p>Une cote, une finition, un délai&nbsp;: je fais attention aux détails, parce qu'ils comptent pour le client.</p></div>
-      <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Engagement</h3><p>Tenir ce que je dis, et suivre mes clients jusqu'au bout.</p></div>
+  <!-- POURQUOI MOI -->
+  <section class="values gut" id="pourquoi">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="label">Pourquoi moi</p>
+          <h2>Ce que j'apporte <em>à votre équipe.</em></h2>
+        </div>
+        <p>Un profil formé sur le terrain, qui connaît déjà le B2B comme le B2C, et qui a envie de s'engager pour faire grandir votre chiffre d'affaires.</p>
+      </div>
+      <div class="values__grid">
+        <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Polyvalent</h3><p>Trois secteurs, du particulier à l'artisan en passant par l'architecte&nbsp;: je m'adapte vite à un nouveau produit, un nouveau client, un nouveau marché.</p></div>
+        <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Relationnel</h3><p>J'adapte mon discours à chaque interlocuteur et je crée un vrai lien de confiance, même quand plusieurs décideurs sont autour de la table.</p></div>
+        <div class="value"><span class="value__mark" aria-hidden="true"></span><h3>Rigoureux &amp; motivé</h3><p>Je suis un processus structuré, je relance, je tiens mes délais. Et j'ai envie d'apprendre, de progresser et d'apporter des résultats.</p></div>
+      </div>
     </div>
   </section>
 
@@ -507,10 +533,9 @@ body.is-gated { overflow: hidden; }
     </div>
   </section>
 
-  <!-- CITATION -->
-  <section class="quote gut" aria-label="Citation">
-    <blockquote>«&nbsp;Un bijou, une fourniture ou un sauna&nbsp;: quel que soit le produit, je cherche d'abord à mériter la confiance du client.&nbsp;»</blockquote>
-    <cite class="label">Baptiste Laloy-Berne</cite>
+  <!-- SIGNATURE -->
+  <section class="quote gut" aria-label="Baptiste Laloy-Berne">
+    <p class="quote__name">Baptiste <em>Laloy-Berne</em></p>
   </section>
 
   <!-- CONTACT -->
@@ -566,19 +591,24 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
 
   document.getElementById("gate-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    const input = document.getElementById("gate-email"), err = document.getElementById("gate-err");
-    const email = input.value.trim();
-    if (!email) { enter(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Cette adresse ne semble pas valide. Vérifiez-la, ou visitez sans e-mail."; input.focus(); return; }
+    const val = (id) => document.getElementById(id).value.trim();
+    const prenom = val("gate-first"), nom = val("gate-last"), entreprise = val("gate-company"), email = val("gate-email");
+    const err = document.getElementById("gate-err");
+    if (!prenom && !nom && !entreprise && !email) { enter(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Cette adresse e-mail ne semble pas valide. Vérifiez-la, laissez-la vide, ou visitez sans remplir."; document.getElementById("gate-email").focus(); return; }
     err.textContent = "";
+    const qui = [prenom, nom].filter(Boolean).join(" ") || email || "Un visiteur";
     if (!NOTIFY_URL.includes("VOTRE_ID")) {
       try {
         fetch(NOTIFY_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: "Nouvelle visite sur ton portfolio : " + email,
-            email: email,
+            _subject: "Nouvelle visite sur ton portfolio : " + qui + (entreprise ? " (" + entreprise + ")" : ""),
+            prenom: prenom || "—",
+            nom: nom || "—",
+            entreprise: entreprise || "—",
+            email: email || "—",
             date: new Date().toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "short" }),
             provenance: document.referrer || "lien direct (LinkedIn, message…)",
             appareil: navigator.userAgent
@@ -604,7 +634,7 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
 
   // Apparition au défilement (seulement pour ce qui est sous la ligne de flottaison)
   if (!still && "IntersectionObserver" in window) {
-    const els = document.querySelectorAll(".section-head, .step, .row, .value, .job, .fact, .storvatt__head, .quote blockquote, .contact__item, .contact h2");
+    const els = document.querySelectorAll(".section-head, .step, .row, .value, .job, .fact, .storvatt__head, .quote__name, .contact__item, .contact h2");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .15 });
     els.forEach((el, i) => {
       if (el.getBoundingClientRect().top > window.innerHeight * .9) {
