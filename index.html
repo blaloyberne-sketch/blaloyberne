@@ -545,6 +545,14 @@ body.is-gated { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .fn__row:hover .fn__card { transform: none; } .fn__loop span { animation: none; } }
 .fn__meta { justify-content: flex-start; }
+.fn__acts { list-style: none; display: grid; gap: 6px; margin-top: 2px; }
+.fn__acts li { position: relative; padding-left: 18px; font-size: .9rem; line-height: 1.55; color: var(--slate); }
+.fn__acts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: var(--c); }
+.fn__foot { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px 20px; margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--rule); }
+.fn__foot p { font-size: .8rem; line-height: 1.5; color: var(--graphite); }
+.fn__foot span { display: block; font-size: .6rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--slate); margin-bottom: 2px; }
+.fn__gate b { font-weight: 600; }
+@media (max-width: 860px) { .fn__foot { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -669,7 +677,7 @@ body.is-gated { overflow: hidden; }
           <p class="label">Stratégie commerciale</p>
           <h2>L'entonnoir de vente, <em>étage par étage.</em></h2>
         </div>
-        <p>Chaque affaire traverse le même entonnoir&nbsp;: beaucoup de leads en haut, des clients signés en bas. Ma stratégie consiste à qualifier tôt, à concentrer mon énergie sur les opportunités à fort potentiel et à faire passer chacune à l'étage suivant, avec une méthode et un indicateur précis à chaque niveau.</p>
+        <p>Mon pipe est découpé en cinq étages. Une affaire ne passe à l'étage suivant que si elle remplit un critère précis&nbsp;: c'est ce qui me permet de prévoir mes signatures et de ne pas investir de temps sur des affaires qui ne signeront pas.</p>
       </div>
       <ol class="fn">
         <li class="fn__row" style="--c: var(--sun); --clip: polygon(0.0% 0, 100.0% 0, 91.0% 100%, 9.0% 100%)">
@@ -677,8 +685,8 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>01</b> · Haut de l'entonnoir · Leads</p>
             <h3>Prospection &amp; découverte <em>Identifier le potentiel.</em></h3>
-            <p class="fn__desc">Je génère des leads en ciblant les bons comptes (architectes, professionnels, particuliers), puis je les qualifie en rendez-vous de découverte&nbsp;: besoin réel, budget, décideurs et calendrier. Seuls les leads qualifiés passent à l'étage suivant.</p>
-            <div class="fn__meta"><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Taux de conversion lead → lead qualifié</b></p></div>
+            <ul class="fn__acts"><li>Sources&nbsp;: demandes entrantes, réseau d'architectes et de paysagistes, recommandations clients.</li><li>Appel de découverte de 15&nbsp;minutes&nbsp;: usage (particulier, gîte, hôtel, spa), emplacement et accès, budget, délai, décideur.</li></ul>
+            <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> budget validé, décideur identifié, projet daté → <b>lead qualifié</b>.</p><p class="fn__kpi"><span>Indicateur</span> Taux de conversion lead → lead qualifié</p></div>
           </div>
         </li>
         <li class="fn__row" style="--c: var(--peach); --clip: polygon(9.0% 0, 91.0% 0, 83.0% 100%, 17.0% 100%)">
@@ -686,8 +694,8 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>02</b> · Milieu de l'entonnoir · Leads qualifiés</p>
             <h3>Élaboration de l'offre <em>Construire la solution.</em></h3>
-            <p class="fn__desc">Pour chaque lead qualifié, je traduis le besoin en solution concrète, construite avec les prescripteurs (architecte, bureau d'études) pour qu'elle soit validée techniquement avant d'être chiffrée.</p>
-            <div class="fn__meta"><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Opportunités ouvertes</b></p></div>
+            <ul class="fn__acts"><li>Relevé technique&nbsp;: dimensions, accès de livraison, alimentation électrique ou bois, évacuation.</li><li>Choix du modèle et des options avec le client, validation avec l'architecte ou le bureau d'études.</li></ul>
+            <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> solution validée techniquement par toutes les parties → <b>opportunité</b>.</p><p class="fn__kpi"><span>Indicateur</span> Délai entre qualification et envoi du devis</p></div>
           </div>
         </li>
         <li class="fn__row" style="--c: var(--sky); --clip: polygon(17.0% 0, 83.0% 0, 76.0% 100%, 24.0% 100%)">
@@ -695,8 +703,8 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>03</b> · Milieu de l'entonnoir · Opportunités</p>
             <h3>Argumentation &amp; valorisation <em>Démontrer la valeur.</em></h3>
-            <p class="fn__desc">Je présente une offre chiffrée en reliant chaque caractéristique à un bénéfice client, et je traite les objections en les creusant avant d'y répondre.</p>
-            <div class="fn__meta"><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Taux de transformation des devis</b></p></div>
+            <ul class="fn__acts"><li>Devis présenté en rendez-vous ou en visio, jamais envoyé seul par e-mail.</li><li>Argumentaire adapté au profil&nbsp;: rentabilité pour un hébergeur, rituel bien-être pour un particulier.</li><li>Objections préparées en amont&nbsp;: prix, entretien, délai de livraison.</li></ul>
+            <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> devis compris, objections levées → <b>proposition en décision</b>.</p><p class="fn__kpi"><span>Indicateur</span> Taux de transformation devis → négociation</p></div>
           </div>
         </li>
         <li class="fn__row" style="--c: var(--sage); --clip: polygon(24.0% 0, 76.0% 0, 70.0% 100%, 30.0% 100%)">
@@ -704,8 +712,8 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>04</b> · Bas de l'entonnoir · Propositions</p>
             <h3>Pilotage commercial <em>Faire avancer la décision.</em></h3>
-            <p class="fn__desc">Je pilote mon pipe dans le CRM&nbsp;: chaque affaire a une prochaine action datée, les relances sont planifiées et les freins sont repérés avant qu'ils ne bloquent la décision.</p>
-            <div class="fn__meta"><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Durée du cycle de vente</b></p></div>
+            <ul class="fn__acts"><li>Chaque affaire a une prochaine action datée dans Zoho CRM.</li><li>Cadence de relance&nbsp;: J+2 appel de débrief, J+7 point d'avancement, J+15 relance décisionnelle.</li><li>Sans réponse après 3 relances, l'affaire passe en «&nbsp;perdue&nbsp;»&nbsp;: un pipe propre, des prévisions fiables.</li></ul>
+            <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> accord de principe du décideur → <b>négociation</b>.</p><p class="fn__kpi"><span>Indicateur</span> Durée du cycle de vente</p></div>
           </div>
         </li>
         <li class="fn__row" style="--c: var(--coral); --clip: polygon(30.0% 0, 70.0% 0, 65.0% 100%, 35.0% 100%)">
@@ -713,12 +721,12 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>05</b> · Bas de l'entonnoir · Clients</p>
             <h3>Négociation &amp; closing <em>Concrétiser la vente.</em></h3>
-            <p class="fn__desc">Je négocie par contreparties (aucune concession sans contrepartie), je verrouille l'accord et je prépare la fidélisation dès la signature.</p>
-            <div class="fn__meta"><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Taux de closing</b></p></div>
+            <ul class="fn__acts"><li>Aucune remise sans contrepartie&nbsp;: signature rapide, acompte, avis client.</li><li>Closing avec récapitulatif écrit&nbsp;: modèle, options, prix, dates de livraison et de pose.</li><li>Après la pose&nbsp;: appel de satisfaction, demande d'avis et de recommandation.</li></ul>
+            <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> bon de commande signé, acompte reçu → <b>client</b>.</p><p class="fn__kpi"><span>Indicateur</span> Taux de closing et panier moyen</p></div>
           </div>
         </li>
       </ol>
-      <p class="fn__loop"><span aria-hidden="true">↻</span> Après la signature, un client satisfait devient prescripteur et réalimente le haut de l'entonnoir en nouveaux leads.</p>
+      <p class="fn__loop"><span aria-hidden="true">↻</span> Chaque client satisfait devient une source de recommandation&nbsp;: il réalimente le haut de l'entonnoir en nouveaux leads.</p>
     </div>
   </section>
 
