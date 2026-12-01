@@ -517,6 +517,33 @@ body.is-gated { overflow: hidden; }
   .creds div:nth-child(odd) { padding-left: 0; border-left: 0; }
   .creds b { font-size: .85rem; }
 }
+/* Stratégie commerciale : entonnoir de vente */
+.fn { list-style: none; display: grid; gap: 10px; }
+.fn__row { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 28px; align-items: stretch; }
+.fn__level { position: relative; display: grid; place-items: center; min-height: 96px; }
+.fn__shape { position: absolute; inset: 0; clip-path: var(--clip); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 95%, #fff), color-mix(in srgb, var(--c) 70%, #fff)); transition: filter .35s; }
+.fn__stage { position: relative; font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--graphite); text-align: center; padding: 0 12px; }
+.fn__card { display: grid; gap: 8px; align-content: start; padding: 18px 22px 18px; background: rgba(255,255,255,.6); border: 1px solid var(--rule); border-left: 3px solid var(--c); transition: background .35s, border-color .35s, transform .35s, box-shadow .35s; min-width: 0; }
+.fn__row:hover .fn__card { background: #fff; transform: translateX(4px); box-shadow: 0 20px 40px -32px rgba(22,24,26,.45); }
+.fn__row:hover .fn__shape { filter: saturate(1.25) brightness(1.03); }
+.fn__k { font-size: .64rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--slate); }
+.fn__k b { color: var(--graphite); font-weight: 600; }
+.fn__card h3 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -.01em; }
+.fn__card h3 em { font-size: 1.05em; color: var(--slate); margin-left: 6px; }
+.fn__desc { color: var(--slate); font-size: .93rem; line-height: 1.6; max-width: 720px; }
+.fn__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; margin-top: 4px; }
+.fn__chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.fn__chips li { font-size: .72rem; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 22%, #fff); color: var(--graphite); }
+.fn__kpi { font-size: .78rem; color: var(--slate); }
+.fn__kpi b { color: var(--graphite); font-weight: 500; }
+.fn__loop { margin-top: 22px; display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--graphite); }
+.fn__loop span { font-style: normal; font-size: 1.4rem; color: var(--coral); display: inline-block; animation: spin 8s linear infinite; }
+@media (max-width: 860px) {
+  .fn__row { grid-template-columns: 1fr; gap: 0; }
+  .fn__level { min-height: 46px; }
+  .fn__card { border-left: 1px solid var(--rule); border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fn__row:hover .fn__card { transform: none; } .fn__loop span { animation: none; } }
 </style>
 </head>
 <body>
@@ -639,32 +666,58 @@ body.is-gated { overflow: hidden; }
       <div class="section-head">
         <div>
           <p class="label">Stratégie commerciale</p>
-          <h2>De la découverte <em>à la signature.</em></h2>
+          <h2>L'entonnoir de vente, <em>étage par étage.</em></h2>
         </div>
-        <p>Je suis un processus de vente structuré en cinq étapes. C'est ce cadre qui me permet d'être efficace tout en gardant le client au centre, du premier rendez-vous jusqu'à la signature.</p>
+        <p>Chaque affaire traverse le même entonnoir&nbsp;: beaucoup de contacts en haut, des clients signés en bas. Ma stratégie consiste à qualifier tôt, à concentrer mon énergie sur les opportunités à fort potentiel et à faire passer chacune à l'étage suivant, avec une méthode et un indicateur précis à chaque niveau.</p>
       </div>
-      <ol class="pipe">
-        <li class="pipe__step" style="--c: var(--sun)">
-          <span class="pipe__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
-          <div class="pipe__card"><p class="pipe__k">01</p><h3>Prospection &amp; découverte</h3><p class="pipe__tag">Identifier le potentiel.</p><p>Détecter les opportunités et qualifier les besoins&nbsp;: motivations, budget, contraintes, décideurs.</p></div>
+      <ol class="fn">
+        <li class="fn__row" style="--c: var(--sun); --clip: polygon(0.0% 0, 100.0% 0, 91.0% 100%, 9.0% 100%)">
+          <div class="fn__level" aria-hidden="true"><span class="fn__shape"></span><span class="fn__stage">Suspects</span></div>
+          <div class="fn__card">
+            <p class="fn__k"><b>01</b> · Haut de l'entonnoir · Suspects</p>
+            <h3>Prospection &amp; découverte <em>Identifier le potentiel.</em></h3>
+            <p class="fn__desc">Je cible les bons comptes (architectes, professionnels, particuliers), puis je qualifie chaque contact en rendez-vous de découverte&nbsp;: besoin réel, budget, décideurs et calendrier.</p>
+            <div class="fn__meta"><ul class="fn__chips" aria-label="Méthodes"><li>Ciblage</li><li>Questions ouvertes</li><li>BANT</li><li>SONCAS</li></ul><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Taux de qualification</b></p></div>
+          </div>
         </li>
-        <li class="pipe__step" style="--c: var(--peach)">
-          <span class="pipe__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
-          <div class="pipe__card"><p class="pipe__k">02</p><h3>Élaboration de l'offre</h3><p class="pipe__tag">Construire la solution.</p><p>Concevoir une proposition sur mesure et techniquement cohérente, avec les prescripteurs.</p></div>
+        <li class="fn__row" style="--c: var(--peach); --clip: polygon(9.0% 0, 91.0% 0, 83.0% 100%, 17.0% 100%)">
+          <div class="fn__level" aria-hidden="true"><span class="fn__shape"></span><span class="fn__stage">Prospects qualifiés</span></div>
+          <div class="fn__card">
+            <p class="fn__k"><b>02</b> · Milieu de l'entonnoir · Prospects qualifiés</p>
+            <h3>Élaboration de l'offre <em>Construire la solution.</em></h3>
+            <p class="fn__desc">Je traduis le besoin en solution concrète, construite avec les prescripteurs (architecte, bureau d'études) pour qu'elle soit validée techniquement avant d'être chiffrée.</p>
+            <div class="fn__meta"><ul class="fn__chips" aria-label="Méthodes"><li>Reformulation du besoin</li><li>Co-construction</li><li>Cahier des charges</li></ul><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Opportunités ouvertes</b></p></div>
+          </div>
         </li>
-        <li class="pipe__step" style="--c: var(--sky)">
-          <span class="pipe__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
-          <div class="pipe__card"><p class="pipe__k">03</p><h3>Argumentation &amp; valorisation</h3><p class="pipe__tag">Démontrer la valeur.</p><p>Présenter une offre chiffrée, valoriser ses atouts et répondre aux objections.</p></div>
+        <li class="fn__row" style="--c: var(--sky); --clip: polygon(17.0% 0, 83.0% 0, 76.0% 100%, 24.0% 100%)">
+          <div class="fn__level" aria-hidden="true"><span class="fn__shape"></span><span class="fn__stage">Opportunités</span></div>
+          <div class="fn__card">
+            <p class="fn__k"><b>03</b> · Milieu de l'entonnoir · Opportunités</p>
+            <h3>Argumentation &amp; valorisation <em>Démontrer la valeur.</em></h3>
+            <p class="fn__desc">Je présente une offre chiffrée en reliant chaque caractéristique à un bénéfice client, et je traite les objections en les creusant avant d'y répondre.</p>
+            <div class="fn__meta"><ul class="fn__chips" aria-label="Méthodes"><li>Méthode CAP</li><li>Traitement des objections</li><li>Preuves &amp; références</li></ul><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Taux de transformation des devis</b></p></div>
+          </div>
         </li>
-        <li class="pipe__step" style="--c: var(--sage)">
-          <span class="pipe__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/></svg></span>
-          <div class="pipe__card"><p class="pipe__k">04</p><h3>Pilotage commercial</h3><p class="pipe__tag">Faire avancer la décision.</p><p>Suivre chaque affaire, anticiper les freins et accompagner le prospect jusqu'à la décision.</p></div>
+        <li class="fn__row" style="--c: var(--sage); --clip: polygon(24.0% 0, 76.0% 0, 70.0% 100%, 30.0% 100%)">
+          <div class="fn__level" aria-hidden="true"><span class="fn__shape"></span><span class="fn__stage">Propositions</span></div>
+          <div class="fn__card">
+            <p class="fn__k"><b>04</b> · Bas de l'entonnoir · Propositions</p>
+            <h3>Pilotage commercial <em>Faire avancer la décision.</em></h3>
+            <p class="fn__desc">Je pilote mon pipe dans le CRM&nbsp;: chaque affaire a une prochaine action datée, les relances sont planifiées et les freins sont repérés avant qu'ils ne bloquent la décision.</p>
+            <div class="fn__meta"><ul class="fn__chips" aria-label="Méthodes"><li>Zoho CRM</li><li>Plan de relance</li><li>Prochaine étape datée</li></ul><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Durée du cycle de vente</b></p></div>
+          </div>
         </li>
-        <li class="pipe__step" style="--c: var(--coral)">
-          <span class="pipe__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20c3 0 4-3 6-3s2 2 4 2 3-2 6-2"/><path d="M14 4l4 4-7 7H7v-4z"/></svg></span>
-          <div class="pipe__card"><p class="pipe__k">05</p><h3>Négociation &amp; closing</h3><p class="pipe__tag">Concrétiser la vente.</p><p>Trouver un accord équilibré, signer et préparer la fidélisation.</p></div>
+        <li class="fn__row" style="--c: var(--coral); --clip: polygon(30.0% 0, 70.0% 0, 65.0% 100%, 35.0% 100%)">
+          <div class="fn__level" aria-hidden="true"><span class="fn__shape"></span><span class="fn__stage">Clients</span></div>
+          <div class="fn__card">
+            <p class="fn__k"><b>05</b> · Bas de l'entonnoir · Clients</p>
+            <h3>Négociation &amp; closing <em>Concrétiser la vente.</em></h3>
+            <p class="fn__desc">Je négocie par contreparties (aucune concession sans contrepartie), je verrouille l'accord et je prépare la fidélisation dès la signature.</p>
+            <div class="fn__meta"><ul class="fn__chips" aria-label="Méthodes"><li>Négociation par contreparties</li><li>Techniques de closing</li><li>Fidélisation</li></ul><p class="fn__kpi">Indicateur suivi&nbsp;: <b>Taux de closing</b></p></div>
+          </div>
         </li>
       </ol>
+      <p class="fn__loop"><span aria-hidden="true">↻</span> Après la signature, un client satisfait devient prescripteur et réalimente le haut de l'entonnoir.</p>
     </div>
   </section>
 
@@ -871,7 +924,7 @@ const NOTIFY_URL = "https://formspree.io/f/mdegrabd";
 
   // Apparition au défilement (seulement pour ce qui est sous la ligne de flottaison)
   if (!still && "IntersectionObserver" in window) {
-    const els = document.querySelectorAll(".section-head, .pipe__step, .row, .vp__row, .job, .fact, .storvatt__head, .quote__name, .contact__item, .contact h2");
+    const els = document.querySelectorAll(".section-head, .fn__row, .row, .vp__row, .job, .fact, .storvatt__head, .quote__name, .contact__item, .contact h2");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: .15 });
     els.forEach((el, i) => {
       if (el.getBoundingClientRect().top > window.innerHeight * .9) {
