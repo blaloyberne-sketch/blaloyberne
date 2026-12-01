@@ -8,6 +8,10 @@
 <meta property="og:title" content="Baptiste Laloy-Berne · Commercial en alternance">
 <meta property="og:description" content="Luxe, bâtiment, bien-être : trois univers, une même exigence.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://blaloyberne-sketch.github.io/blaloyberne/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -553,6 +557,73 @@ body.is-gated { overflow: hidden; }
 .fn__foot span { display: block; font-size: .6rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--slate); margin-bottom: 2px; }
 .fn__gate b { font-weight: 600; }
 @media (max-width: 860px) { .fn__foot { grid-template-columns: 1fr; } }
+/* ================= V2 : système unifié ================= */
+:root { --slate: #4f5559; --r: 12px; }
+
+/* 1. Typographie : une échelle commune, rien sous 13 px */
+.label, .fn__k, .fn__foot span, .vp__k, .job__when, .job__tags, .creds .label, .privacy summary,
+.hero__caption, .mini, .nav__links, .gate__pass, .gx__field label, .fn__stage {
+  font-size: 13px !important; letter-spacing: .08em !important;
+}
+.footer { font-size: 13px; letter-spacing: .06em; }
+.section-head h2, .voices h2, .storvatt h2, .contact h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); line-height: 1.04; }
+.fn__card h3, .vp__force h3, .job h3 { font-size: 1.25rem; }
+.section-head p, .storvatt__intro, .voices__aside p, .fact p, .vp__force p, .fn__acts li, .fn__foot p,
+.row span, .job p, .creds b { font-size: 16px; line-height: 1.6; }
+.fn__acts li, .job p, .row span, .vp__force p { max-width: 65ch; }
+.gx__note, .privacy__body { font-size: 14px; }
+
+/* 3. Un seul arrondi pour les cartes, champs et boutons ; l'arche reste la signature */
+.btn, .fn__card, .vp__row, .mini, .gx__field input { border-radius: var(--r) !important; }
+.vp__row { overflow: hidden; }
+
+
+/* 6. Menu sur téléphone */
+.nav__toggle { display: none; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 0 10px; font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); background: none; border: 1px solid var(--rule); border-radius: var(--r); cursor: pointer; }
+.nav__toggle span { display: grid; gap: 4px; }
+.nav__toggle span i { display: block; width: 16px; height: 1.5px; background: currentColor; transition: transform .3s; }
+@media (max-width: 680px) {
+  .nav__toggle { display: inline-flex; }
+  .nav__links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 8px max(24px, env(safe-area-inset-left, 0px)) 16px; background: var(--stone); border-bottom: 1px solid var(--rule); }
+  .nav.is-open .nav__links { display: flex; }
+  .nav__links a, .nav__links a:not(:last-child) { display: flex !important; align-items: center; min-height: 52px; font-size: 15px !important; border-bottom: 1px solid var(--rule); color: var(--graphite); }
+  .nav__links a::after { display: none; }
+  .nav.is-open .nav__toggle span i:first-child { transform: translateY(2.75px) rotate(45deg); }
+  .nav.is-open .nav__toggle span i:last-child { transform: translateY(-2.75px) rotate(-45deg); }
+}
+
+
+/* ================= V3 : plus fun ================= */
+/* le grand bandeau du nom : le dégradé ondule doucement */
+.quote { background: linear-gradient(120deg, #fbe7c4, #f6cdb0, #f3a98a, #dcecf3, #fbe7c4) !important; background-size: 300% 300% !important; animation: bandMove 14s ease-in-out infinite; }
+@keyframes bandMove { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+/* les lettres du nom sautillent au survol */
+.quote__name .ch { display: inline-block; transition: transform .35s cubic-bezier(.3,1.6,.5,1), color .3s; }
+.quote__name .ch:hover { transform: translateY(-14px) rotate(-6deg); color: var(--coral); }
+/* l'entonnoir : chaque étage s'allume et rebondit au survol */
+.fn__shape { transition: transform .4s cubic-bezier(.3,1.6,.5,1), filter .35s; }
+.fn__row:hover .fn__shape { transform: scale(1.04); }
+.fn__row:hover .fn__stage { animation: pop .5s ease; }
+/* les atouts : l'icône tourne, la flèche file */
+.vp__row:hover .vp__icon svg { animation: spin360 .8s cubic-bezier(.3,1.4,.5,1); }
+@keyframes spin360 { to { transform: rotate(360deg); } }
+.vp__row:hover .vp__arrow svg { transform: translateX(10px); }
+/* les chiffres du profil pulsent à leur apparition */
+.fact__n { transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+.fact:hover .fact__n { transform: scale(1.12) rotate(-3deg); }
+/* petites étincelles qui suivent le clic sur les boutons */
+.spark { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 200; animation: sparkOut .7s ease-out forwards; }
+@keyframes sparkOut { to { transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .quote { animation: none; } .spark { display: none; } }
+
+/* 7. L'entonnoir en accordéon sur téléphone et tablette */
+.fn__more { display: none; }
+@media (max-width: 860px) {
+  .fn__more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; padding: 0; font: inherit; font-size: 14px; font-weight: 500; color: var(--graphite); background: none; border: 0; cursor: pointer; }
+  .fn__more::after { content: "+"; color: var(--coral); font-size: 18px; }
+  .fn__card.is-open .fn__more::after { content: "−"; }
+  .fn__card:not(.is-open) .fn__acts, .fn__card:not(.is-open) .fn__foot { display: none; }
+}
 </style>
 </head>
 <body>
@@ -594,7 +665,8 @@ body.is-gated { overflow: hidden; }
 <header class="nav gut">
   <div class="wrap">
     <a href="#top" class="nav__name">Baptiste Laloy-Berne</a>
-    <nav class="nav__links" aria-label="Navigation principale">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true"><i></i><i></i></span>Menu</button>
+    <nav class="nav__links" id="nav-links" aria-label="Navigation principale">
       <a href="#profil">Profil</a>
       <a href="#methode">Méthode</a>
       <a href="#parcours">Parcours</a>
@@ -685,7 +757,7 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>01</b> · Haut de l'entonnoir · Leads</p>
             <h3>Prospection &amp; découverte <em>Identifier le potentiel.</em></h3>
-            <ul class="fn__acts"><li>Sources&nbsp;: demandes entrantes, réseau professionnel, recommandations clients, prospection directe.</li><li>Appel de découverte structuré&nbsp;: contexte, besoin, enjeux, budget, délai, circuit de décision.</li></ul>
+            <button class="fn__more" type="button" aria-expanded="false">Voir le détail</button><ul class="fn__acts"><li>Sources&nbsp;: demandes entrantes, réseau professionnel, recommandations clients, prospection directe.</li><li>Appel de découverte structuré&nbsp;: contexte, besoin, enjeux, budget, délai, circuit de décision.</li></ul>
             <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> budget validé, décideur identifié, projet daté → <b>lead qualifié</b>.</p><p class="fn__kpi"><span>Indicateur</span> Taux de conversion lead → lead qualifié</p></div>
           </div>
         </li>
@@ -694,7 +766,7 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>02</b> · Milieu de l'entonnoir · Leads qualifiés</p>
             <h3>Élaboration de l'offre <em>Construire la solution.</em></h3>
-            <ul class="fn__acts"><li>Recueil des contraintes techniques et des critères de choix du client.</li><li>Construction de la solution et validation avec les décideurs et les experts techniques.</li></ul>
+            <button class="fn__more" type="button" aria-expanded="false">Voir le détail</button><ul class="fn__acts"><li>Recueil des contraintes techniques et des critères de choix du client.</li><li>Construction de la solution et validation avec les décideurs et les experts techniques.</li></ul>
             <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> solution validée techniquement par toutes les parties → <b>opportunité</b>.</p><p class="fn__kpi"><span>Indicateur</span> Délai entre qualification et envoi du devis</p></div>
           </div>
         </li>
@@ -703,7 +775,7 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>03</b> · Milieu de l'entonnoir · Opportunités</p>
             <h3>Argumentation &amp; valorisation <em>Démontrer la valeur.</em></h3>
-            <ul class="fn__acts"><li>Devis présenté en rendez-vous ou en visio, jamais envoyé seul par e-mail.</li><li>Argumentaire adapté à l'interlocuteur&nbsp;: retour sur investissement pour le décideur, usage pour l'utilisateur, faisabilité pour le technicien.</li><li>Objections préparées en amont&nbsp;: prix, délai, concurrence.</li></ul>
+            <button class="fn__more" type="button" aria-expanded="false">Voir le détail</button><ul class="fn__acts"><li>Devis présenté en rendez-vous ou en visio, jamais envoyé seul par e-mail.</li><li>Argumentaire adapté à l'interlocuteur&nbsp;: retour sur investissement pour le décideur, usage pour l'utilisateur, faisabilité pour le technicien.</li><li>Objections préparées en amont&nbsp;: prix, délai, concurrence.</li></ul>
             <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> devis compris, objections levées → <b>proposition en décision</b>.</p><p class="fn__kpi"><span>Indicateur</span> Taux de transformation devis → négociation</p></div>
           </div>
         </li>
@@ -712,7 +784,7 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>04</b> · Bas de l'entonnoir · Propositions</p>
             <h3>Pilotage commercial <em>Faire avancer la décision.</em></h3>
-            <ul class="fn__acts"><li>Chaque affaire a une prochaine action datée dans mon CRM.</li><li>Cadence de relance calée sur le cycle de vente de l'entreprise&nbsp;: rapprochée sur une vente courte, espacée sur un projet long, avec un objectif précis à chaque relance (débrief, avancement, décision).</li><li>Une affaire qui ne répond plus est mise en veille avec une date de reprise&nbsp;: un pipe propre, des prévisions fiables et aucune affaire oubliée.</li></ul>
+            <button class="fn__more" type="button" aria-expanded="false">Voir le détail</button><ul class="fn__acts"><li>Chaque affaire a une prochaine action datée dans mon CRM.</li><li>Cadence de relance calée sur le cycle de vente de l'entreprise&nbsp;: rapprochée sur une vente courte, espacée sur un projet long, avec un objectif précis à chaque relance (débrief, avancement, décision).</li><li>Une affaire qui ne répond plus est mise en veille avec une date de reprise&nbsp;: un pipe propre, des prévisions fiables et aucune affaire oubliée.</li></ul>
             <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> accord de principe du décideur → <b>négociation</b>.</p><p class="fn__kpi"><span>Indicateur</span> Durée du cycle de vente</p></div>
           </div>
         </li>
@@ -721,7 +793,7 @@ body.is-gated { overflow: hidden; }
           <div class="fn__card">
             <p class="fn__k"><b>05</b> · Bas de l'entonnoir · Clients</p>
             <h3>Négociation &amp; closing <em>Concrétiser la vente.</em></h3>
-            <ul class="fn__acts"><li>Closing appuyé sur les leviers de chaque interlocuteur&nbsp;: ce qui le motive vraiment (gain de temps, sécurité, image, rentabilité) devient l'argument qui déclenche la signature.</li><li>Closing préparé en amont&nbsp;: questions de validation, levée des derniers doutes, puis demande de signature claire, sans laisser l'affaire en suspens.</li><li>Après la livraison&nbsp;: point de satisfaction, demande d'avis et de recommandation.</li></ul>
+            <button class="fn__more" type="button" aria-expanded="false">Voir le détail</button><ul class="fn__acts"><li>Closing appuyé sur les leviers de chaque interlocuteur&nbsp;: ce qui le motive vraiment (gain de temps, sécurité, image, rentabilité) devient l'argument qui déclenche la signature.</li><li>Closing préparé en amont&nbsp;: questions de validation, levée des derniers doutes, puis demande de signature claire, sans laisser l'affaire en suspens.</li><li>Après la livraison&nbsp;: point de satisfaction, demande d'avis et de recommandation.</li></ul>
             <div class="fn__foot"><p class="fn__gate"><span>Critère de passage</span> bon de commande signé, acompte reçu → <b>client</b>.</p><p class="fn__kpi"><span>Indicateur</span> Taux de closing et panier moyen</p></div>
           </div>
         </li>
@@ -784,7 +856,6 @@ body.is-gated { overflow: hidden; }
           <div class="vp__gain"><p class="vp__k">Votre bénéfice</p><p>Un commercial qui monte en puissance avec vous et s'investit sur la durée.</p></div>
         </article>
       </div>
-      <div class="vp__cta"><p>Prêt à rejoindre <em>votre équipe commerciale.</em></p><a href="#contact" class="btn btn--ghost">Me contacter <span class="arrow"></span></a></div>
     </div>
   </section>
 
@@ -829,6 +900,7 @@ body.is-gated { overflow: hidden; }
       <div>
         <p class="label">Contact</p>
         <h2>Travaillons <em>ensemble.</em></h2>
+        <p class="contact__sub">Prêt à rejoindre <em>votre équipe commerciale.</em></p>
       </div>
       <div class="contact__list">
         <div class="contact__item">
@@ -983,6 +1055,40 @@ document.getElementById("gate-privacy").addEventListener("click", function (e) {
   const d = document.querySelector("#confidentialite details"); d.open = true;
   document.getElementById("confidentialite").scrollIntoView({ behavior: "smooth" });
 });
+
+// Lettres du nom dans le bandeau
+(function () {
+  const n = document.querySelector(".quote__name"); if (!n) return;
+  n.querySelectorAll(":scope > *, :scope").forEach(() => {});
+  const walk = (el) => { [...el.childNodes].forEach((c) => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); [...c.textContent].forEach((ch) => { if (ch === " ") { f.append(" "); return; } const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; f.append(s); }); c.replaceWith(f); }
+    else walk(c); }); };
+  n.setAttribute("aria-label", n.textContent.trim()); walk(n);
+})();
+// Étincelles au clic sur les boutons
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols = ["#f2b544", "#e8785a", "#a8d3e6", "#bcd3b4", "#f6cdb0"];
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".btn, .mini, .gate__pass")) return;
+    for (let i = 0; i < 12; i++) { const s = document.createElement("span"); s.className = "spark"; const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 50;
+      s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px"; s.style.background = cols[i % cols.length];
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.appendChild(s); setTimeout(() => s.remove(), 750); }
+  });
+})();
+
+// Menu téléphone
+(function () {
+  const nav = document.querySelector(".nav"), t = document.querySelector(".nav__toggle");
+  t.addEventListener("click", () => { const o = nav.classList.toggle("is-open"); t.setAttribute("aria-expanded", o); });
+  document.querySelectorAll(".nav__links a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("is-open"); t.setAttribute("aria-expanded", "false"); }));
+})();
+// Entonnoir : détail repliable sur téléphone et tablette
+document.querySelectorAll(".fn__more").forEach((b) => b.addEventListener("click", () => {
+  const c = b.closest(".fn__card"), o = c.classList.toggle("is-open");
+  b.setAttribute("aria-expanded", o); b.textContent = o ? "Masquer le détail" : "Voir le détail";
+}));
 </script>
 </body>
 </html>
